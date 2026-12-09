@@ -21,7 +21,7 @@
     a = document.createElement('a');
     a.id = 'ask-fab';
     a.href = '/ask-jan-seva-point.html';
-    a.style.cssText = 'position:fixed;right:18px;bottom:250px;z-index:91;width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid #e5ebf3;box-shadow:0 8px 20px rgba(24,20,60,.18);display:flex;align-items:center;justify-content:center;text-decoration:none';
+    a.style.cssText = 'position:fixed;right:18px;bottom:250px;z-index:91;width:46px;height:46px;border-radius:50%;background:#ffd9e8;border:1px solid #f2a9c8;box-shadow:0 8px 20px rgba(24,20,60,.18);display:flex;align-items:center;justify-content:center;text-decoration:none';
     a.innerHTML = ICON;
     document.body.appendChild(a);
     return a;
