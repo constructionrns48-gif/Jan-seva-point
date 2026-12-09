@@ -1,6 +1,7 @@
 /* Adds the + / - toggle to any menu group that does not have one yet (static menus). */
 (function () {
   function wire() {
+    if (document.querySelector('script[src*="plum-dashboard"]')) return;
     var groups = document.querySelectorAll('.nav-drop');
     for (var i = 0; i < groups.length; i++) {
       (function (group) {
