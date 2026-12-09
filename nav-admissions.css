@@ -26,3 +26,8 @@ header .nav-drop-adm>a{position:relative}
 header .nav-drop-adm>a::after{content:"New";position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:#e53935;color:#fff;font-size:9px;font-weight:800;line-height:1;padding:3px 7px;border-radius:8px;letter-spacing:.4px;text-transform:uppercase;z-index:5;box-shadow:0 2px 6px rgba(11,31,77,.18);white-space:nowrap}
 html[lang="hi"] header .nav-drop-adm>a::after{content:"\0928\092F\093E";letter-spacing:0;text-transform:none;font-size:10px}
 @media(max-width:900px){header .nav-drop-adm{margin-top:10px}}
+
+/* Gentle blink on the New chip: 1.3s ease-in-out, opacity 1 -> 0.2 -> 1 */
+header .nav-drop-adm>a::after{animation:jspNewBlink 1.3s ease-in-out infinite}
+@keyframes jspNewBlink{0%,100%{opacity:1}50%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){header .nav-drop-adm>a::after{animation:none}}
