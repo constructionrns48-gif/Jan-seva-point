@@ -54,3 +54,61 @@ html body.plum-home main .banner-slider{display:none!important}
 .dp-hero-copy p{color:#fff!important}
 .dp-hero-copy~* p,.dp-benefits p,.dp-feature p,.dp-training p{color:#46526a!important}
 .dp-section-head p{color:#46526a!important}
+/* Premium services gallery v3 (preview) - per-tile accent colours */
+.plum-home .svc-gallery{gap:18px!important;margin:0 0 26px!important}
+
+/* per-tile accent tokens: 1 e-District, 2 Certificates, 3 HPSEB Bill, 4 Nakal Jamabandi, 5 Website Design, 6 Aadhaar/PAN, 7 Form Filling, 8 Digital */
+.plum-home .svc-gallery .svc-tile:nth-child(1){--t:#4a4a9c;--t2:#8d8ce0;--wash:rgba(74,74,156,.055);--chip:#f0f0fa;--sh1:rgba(74,74,156,.24);--sh2:rgba(74,74,156,.09)}
+.plum-home .svc-gallery .svc-tile:nth-child(2){--t:#16756d;--t2:#5fb8ae;--wash:rgba(22,117,109,.055);--chip:#eef7f6;--sh1:rgba(22,117,109,.24);--sh2:rgba(22,117,109,.09)}
+.plum-home .svc-gallery .svc-tile:nth-child(3){--t:#8f6110;--t2:#d9a63f;--wash:rgba(143,97,16,.055);--chip:#faf4e9;--sh1:rgba(143,97,16,.24);--sh2:rgba(143,97,16,.09)}
+.plum-home .svc-gallery .svc-tile:nth-child(4){--t:#96395a;--t2:#d3829f;--wash:rgba(150,57,90,.055);--chip:#faeef3;--sh1:rgba(150,57,90,.24);--sh2:rgba(150,57,90,.09)}
+.plum-home .svc-gallery .svc-tile:nth-child(5){--t:#5b3aa0;--t2:#a98fe0;--wash:rgba(91,58,160,.06);--chip:#f2edfb;--sh1:rgba(91,58,160,.24);--sh2:rgba(91,58,160,.09)}
+.plum-home .svc-gallery .svc-tile:nth-child(6){--t:#2f5c9e;--t2:#7fa4d6;--wash:rgba(47,92,158,.055);--chip:#eef3fa;--sh1:rgba(47,92,158,.24);--sh2:rgba(47,92,158,.09)}
+.plum-home .svc-gallery .svc-tile:nth-child(7){--t:#2f7048;--t2:#79b894;--wash:rgba(47,112,72,.06);--chip:#eef7f1;--sh1:rgba(47,112,72,.24);--sh2:rgba(47,112,72,.09)}
+.plum-home .svc-gallery .svc-tile:nth-child(8){--t:#4f5a78;--t2:#96a1bd;--wash:rgba(79,90,120,.055);--chip:#f0f2f7;--sh1:rgba(79,90,120,.24);--sh2:rgba(79,90,120,.09)}
+
+.plum-home .svc-gallery .svc-tile{position:relative;overflow:hidden;height:auto!important;aspect-ratio:auto!important;max-height:none!important;min-height:0!important;padding:22px 22px 16px!important;gap:15px!important;border:1px solid rgba(80,53,138,.11)!important;border-radius:22px!important;background-color:#ffffff!important;background-image:linear-gradient(178deg,var(--sh1) 0%,var(--sh2) 46%,rgba(255,255,255,0) 82%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 2px 4px rgba(16,24,40,.05),0 26px 44px -26px rgba(70,45,120,.60)!important;transition:transform .28s cubic-bezier(.2,.7,.3,1),box-shadow .28s,border-color .28s}
+.plum-home .svc-gallery .svc-tile>*{position:relative;z-index:1}
+.plum-home .svc-gallery .svc-tile::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--t),var(--t2) 70%,#ffffff);opacity:1;transition:height .28s,box-shadow .28s;z-index:0}
+.plum-home .svc-gallery .svc-tile::after{content:"";position:absolute;right:-40px;bottom:-52px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,var(--sh2),rgba(255,255,255,0) 72%);pointer-events:none;z-index:0;transition:transform .28s}
+.plum-home .svc-gallery .svc-tile:hover{transform:translateY(-6px);border-color:rgba(80,53,138,.26)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 3px 6px rgba(16,24,40,.06),0 34px 56px -26px rgba(70,45,120,.75)!important}
+.plum-home .svc-gallery .svc-tile:hover::before{height:5px;box-shadow:0 2px 10px -2px var(--t2)}
+.plum-home .svc-gallery .svc-tile:hover::after{transform:scale(1.15)}
+.plum-home .svc-gallery .svc-tile:focus-visible{outline:3px solid #d4a017;outline-offset:3px;border-color:rgba(80,53,138,.26)!important}
+
+/* icon chip: larger, tinted gradient fill, raised */
+.plum-home .svc-gallery .svc-tile>span[aria-hidden]{width:64px;height:64px;border-radius:19px;padding:16px;background-color:var(--chip)!important;background-size:34px!important;background-repeat:no-repeat!important;background-position:center!important;box-shadow:inset 0 0 0 1px rgba(80,53,138,.13),inset 0 1px 0 rgba(255,255,255,.9),0 12px 22px -12px rgba(70,45,120,.65);position:relative;isolation:isolate;transition:transform .28s,box-shadow .28s}
+.plum-home .svc-gallery .svc-tile>span[aria-hidden]::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);z-index:-1}
+.plum-home .svc-gallery .svc-tile:hover>span[aria-hidden]{transform:translateY(-2px) scale(1.05);box-shadow:inset 0 0 0 1px rgba(80,53,138,.18),inset 0 1px 0 rgba(255,255,255,.95),0 16px 26px -12px rgba(70,45,120,.8)}
+
+/* label */
+.plum-home .svc-gallery .svc-tile>span:not([aria-hidden]):not(.govt-vacancy-badge){font-size:17px!important;font-weight:800!important;letter-spacing:-.02em!important;color:#181030!important;line-height:1.25}
+
+/* View details as a small pill button */
+.plum-home .svc-gallery a.svc-tile small{display:inline-flex!important;align-items:center;gap:6px;align-self:flex-start;width:auto!important;margin-top:0!important;border-top:0!important;padding:7px 13px!important;border-radius:999px!important;background:rgba(80,53,138,.07)!important;box-shadow:inset 0 0 0 1px rgba(80,53,138,.14)!important;font-size:12px!important;font-weight:700!important;letter-spacing:.01em!important;color:#4a2f82!important;transition:background .26s,color .26s,box-shadow .26s,transform .26s}
+.plum-home .svc-gallery a.svc-tile:hover small{background:var(--t)!important;color:#ffffff!important;box-shadow:inset 0 0 0 1px var(--t),0 8px 16px -10px var(--t)!important;transform:translateX(2px)}
+
+/* Form Filling keeps its green card + red pill */
+.plum-home .svc-gallery .svc-tile:has(.govt-vacancy-badge){background-color:#ffffff!important;background-image:linear-gradient(178deg,rgba(47,112,72,.26) 0%,rgba(47,112,72,.11) 46%,rgba(255,255,255,0) 82%)!important}
+.plum-home .svc-gallery a.svc-tile .govt-vacancy-badge{position:absolute!important;top:14px!important;right:14px!important;font-size:10.5px!important;font-weight:800!important;line-height:1.2!important;letter-spacing:.01em!important;padding:4px 8px!important;border-radius:999px!important;max-width:calc(100% - 100px)!important;white-space:nowrap!important;text-align:center!important;box-shadow:0 2px 6px rgba(114,16,32,.22)!important}
+
+@media(max-width:760px){
+.plum-home .svc-gallery{gap:12px!important}
+.plum-home .svc-gallery .svc-tile{padding:15px 13px 12px!important;gap:11px!important;border-radius:18px!important}
+.plum-home .svc-gallery .svc-tile::before{height:3px}
+.plum-home .svc-gallery .svc-tile:hover::before{height:4px}
+.plum-home .svc-gallery .svc-tile>span[aria-hidden]{width:50px;height:50px;padding:12px;border-radius:16px;background-size:27px!important}
+.plum-home .svc-gallery .svc-tile>span:not([aria-hidden]):not(.govt-vacancy-badge){font-size:15px!important}
+.plum-home .svc-gallery a.svc-tile small{font-size:10.5px!important;padding:5px 9px!important;gap:4px}
+.plum-home .svc-gallery a.svc-tile .govt-vacancy-badge{top:11px!important;right:11px!important;font-size:9px!important;padding:3px 6px!important;max-width:calc(100% - 72px)!important}
+}
+
+/* new icon set (one per service) */
+.plum-home .svc-gallery .svc-tile:nth-child(1)>span[aria-hidden]{background-image:url(svc-edistrict.svg)!important}
+.plum-home .svc-gallery .svc-tile:nth-child(2)>span[aria-hidden]{background-image:url(svc-certificates.svg)!important}
+.plum-home .svc-gallery .svc-tile:nth-child(3)>span[aria-hidden]{background-image:url(svc-hpseb.svg)!important}
+.plum-home .svc-gallery .svc-tile:nth-child(4)>span[aria-hidden]{background-image:url(svc-jamabandi.svg)!important}
+.plum-home .svc-gallery .svc-tile:nth-child(5)>span[aria-hidden]{background-image:url(svc-webdesign.svg)!important}
+.plum-home .svc-gallery .svc-tile:nth-child(6)>span[aria-hidden]{background-image:url(svc-aadhaar.svg)!important}
+.plum-home .svc-gallery .svc-tile:nth-child(7)>span[aria-hidden]{background-image:url(svc-formfilling.svg)!important}
+.plum-home .svc-gallery .svc-tile:nth-child(8)>span[aria-hidden]{background-image:url(svc-digital.svg)!important}
