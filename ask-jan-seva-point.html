@@ -78,7 +78,7 @@ a{color:inherit}
   <div class="foot">Jan Seva Point, Garden Colony, Nehria Road, opposite HPPWD Rest House, Tehsil Amb, Himachal Pradesh 177203 · Monday to Saturday, 9:30 AM to 7:30 PM</div>
 </div>
 <script src="service-search-data.js?speed=20261209-2"></script>
-<script src="ask-data.js?speed=20261209-2"></script>
+<script src="ask-data.js?speed=20261209-3"></script>
 <script>
 (function(){
   var S=window.JSP_SEARCH_SERVICES||[], KB=window.JSP_ASK_DATA||[];
@@ -92,33 +92,21 @@ a{color:inherit}
     for(i=0;i<t1.length;i++){w=t1[i];if(w.indexOf(rw)===0&&w.length<m)m=w.length;}
     if(m===99){for(i=0;i<t2.length;i++){w=t2[i];if(w.indexOf(rw)===0&&w.length+10<m)m=w.length+10;}}
     return m;}
-  var STOP={'how':1,'what':1,'do':1,'does':1,'i':1,'need':1,'to':1,'the':1,'a':1,'an':1,'for':1,'of':1,'is':1,'are':1,'can':1,'you':1,'me':1,'my':1,'please':1,'kya':1,'kaise':1,'hai':1,'chahiye':1,'kro':1,'kar':1,'ke':1,'ki':1,'ka':1,'mein':1,'se':1,'par':1,'and':1,'or':1,'with':1,'about':1,'tell':1,'help':1,'want':1,'know':1,'get':1};
   function match(q){
-    var raw=normal(q), all=raw.split(' ').filter(Boolean); if(!all.length) return [];
-    var words=all.filter(function(w){return !STOP[w]&&w.length>2;});
-    if(!words.length) words=all;
-    var rw=words[0];
-    var scored=S.map(function(e){
-      var text=normal(e.en+' '+e.hi+' '+(e.aliases||''));
-      var title=normal(e.en+' '+e.hi);
-      var hit=0,thit=0;
-      words.forEach(function(w){if(text.indexOf(w)>-1)hit++;if(title.indexOf(w)>-1)thit++;});
-      return {e:e,cov:hit/words.length,tcov:thit/words.length,hit:hit,rank:score(e,rw)};
-    }).filter(function(x){return x.tcov>0||x.cov>=0.5;});
-    scored.sort(function(a,b){return b.tcov-a.tcov||b.cov-a.cov||a.rank-b.rank||a.e.en.localeCompare(b.e.en);});
-    return scored.slice(0,2).map(function(x){return x.e;});
+    var r = (window.JSP_ASK_MATCH ? window.JSP_ASK_MATCH(q) : []) || [];
+    return r.map(function(x){ return x.e; });
   }
   function el(tag,cls,html){var d=document.createElement(tag);if(cls)d.className=cls;if(html!=null)d.innerHTML=html;return d;}
   function add(cls,html){var m=el('div','msg '+cls,html);log.appendChild(m);m.scrollIntoView({block:'nearest',behavior:'smooth'});return m;}
   function esc(s){return String(s||'').replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
   function answer(e,hi){
-    var k=byUrl[e.url]||{t:e[hi?'hi':'en'],l:'',s:[]};
-    var title=e[hi?'hi':'en']||k.t;
+    var k=e;
+    var title=e.t;
     var html='<h3>'+esc(title)+'</h3>';
     if(k.l) html+='<p>'+esc(k.l)+'</p>';
     var secs=(k.s||[]).filter(function(s){return s&&s.t;}).slice(0,2);
     secs.forEach(function(s){html+='<div class="sec"><b>'+esc(s.h)+'</b><p>'+esc(s.t)+'</p></div>';});
-    html+='<div class="acts"><a class="open" href="'+e.url+'">'+(hi?'पेज खोलें':'Open this page')+'</a>'+
+    html+='<div class="acts"><a class="open" href="'+e.u+'">'+(hi?'पेज खोलें':'Open this page')+'</a>'+
           '<a class="wa" href="'+WA+'" target="_blank" rel="noopener">'+(hi?'WhatsApp पर पूछें':'Ask on WhatsApp')+'</a></div>';
     return html;
   }
