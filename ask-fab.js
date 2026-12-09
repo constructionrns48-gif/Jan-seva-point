@@ -49,6 +49,7 @@
   }
 
   function init() {
+    if (location.pathname.indexOf('ask-jan-seva-point') !== -1) return;
     addStyle();
     apply();
     try {
