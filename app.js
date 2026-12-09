@@ -6,7 +6,7 @@ const {
 /* Tours dropdown styles (site-wide, injected so every page gets them with the app bundle) */
 (function () {
   var st = document.createElement('style');
-  st.textContent = ".nav-drop{position:relative;display:inline-flex}.nav-drop>a{display:inline-flex;align-items:center}.nav-caret{margin-left:5px;font-size:.62rem}.nav-sub{display:none;position:absolute;top:100%;left:0;min-width:230px;background:#fff;border-radius:12px;box-shadow:0 14px 44px rgba(11,31,77,.22);padding:8px;z-index:300;flex-direction:column;text-align:left}.nav-sub a{display:block;padding:11px 14px;color:#141a26 !important;font-weight:600 !important;border-radius:8px;font-size:.9rem;min-height:44px;line-height:1.3;background:transparent !important;box-shadow:none !important}.nav-sub a:hover{background:#eef4fc !important}.nav-drop:hover .nav-sub,.nav-drop:focus-within .nav-sub,.nav-drop.open .nav-sub{display:flex}@media(max-width:900px){.nav-drop:hover .nav-sub,.nav-drop:focus-within .nav-sub{display:none}.nav-drop.open{width:100%;flex-direction:column;align-items:flex-start}.nav-drop.open .nav-sub{display:flex}.nav-sub{position:static;width:100%;box-shadow:none;background:rgba(255,255,255,.1);margin-top:2px;border-radius:10px;min-width:200px}.nav-sub a{color:#fff !important;min-height:44px}}";
+  st.textContent = ".nav-drop{position:relative;display:inline-flex}.nav-drop>a{display:inline-flex;align-items:center}.nav-caret{margin-left:5px;font-size:.62rem}.nav-sub{display:none;position:absolute;top:100%;left:0;min-width:230px;background:#fff;border-radius:12px;box-shadow:0 14px 44px rgba(11,31,77,.22);padding:8px;z-index:300;flex-direction:column;text-align:left}.nav-sub a{display:block;padding:11px 14px;color:#141a26 !important;font-weight:600 !important;border-radius:8px;font-size:.9rem;min-height:44px;line-height:1.3;background:transparent !important;box-shadow:none !important}.nav-sub a:hover{background:#eef4fc !important}.nav-drop:hover .nav-sub,.nav-drop:focus-within .nav-sub,.nav-drop.open .nav-sub{display:flex}@media(max-width:900px){.nav-drop:hover .nav-sub,.nav-drop:focus-within .nav-sub{display:none}.nav-drop.open{width:100%;flex-direction:column;align-items:flex-start}.nav-drop.open .nav-sub{display:flex}.nav-sub{position:static;width:100%;box-shadow:none;background:rgba(255,255,255,.1);margin-top:2px;border-radius:10px;min-width:200px}.nav-sub a{color:#fff !important;min-height:44px}}header .nav-drop-adm .nav-sub-label{display:block !important;padding:10px 10px 3px !important;margin-top:6px !important;border-top:1px solid #e7e3ee !important;font-size:.6rem !important;font-weight:800 !important;letter-spacing:.03em !important;text-transform:uppercase !important;color:#67789a !important;white-space:nowrap !important}header .nav-drop-adm .nav-sub a.nav-sub-indent{padding:4px 10px !important;min-height:30px !important;font-size:11.5px !important;line-height:1.45 !important}@media(max-width:900px){header .nav-drop-adm .nav-sub a.nav-sub-indent{padding:8px 10px !important;min-height:40px !important;font-size:12px !important}}";
   document.head.appendChild(st);
 })();
 
@@ -403,7 +403,15 @@ const T = {
   "Govt Vacancies": {
     en: 'Govt Vacancies',
     hi: 'सरकारी भर्तियाँ'
-  }};
+  },
+  "Online degree courses": { en: 'Online degree courses', hi: 'ऑनलाइन डिग्री कोर्स' },
+  "Online MBA": { en: 'Online MBA', hi: 'ऑनलाइन MBA' },
+  "Online MCA": { en: 'Online MCA', hi: 'ऑनलाइन MCA' },
+  "Online BBA": { en: 'Online BBA', hi: 'ऑनलाइन BBA' },
+  "Online BCA": { en: 'Online BCA', hi: 'ऑनलाइन BCA' },
+  "Online BCom": { en: 'Online BCom', hi: 'ऑनलाइन BCom' },
+  "Online MA English": { en: 'Online MA English', hi: 'ऑनलाइन MA अंग्रेज़ी' },
+  "Online MSc Data Science": { en: 'Online MSc Data Science', hi: 'ऑनलाइन MSc डेटा साइंस' }};
 const SERVICES = [{
   en: ['Aadhaar Card', 'New enrolment, correction & update', 'Mobile, address, biometric & e-KYC assistance at Lok Mitra Kendra'],
   hi: ["Aadhaar कार्ड", "नया नामांकन, सुधार और अपडेट", "मोबाइल, पता, बायोमेट्रिक और ई-केवाईसी सहायता"]
@@ -593,7 +601,7 @@ const onLangLink=e=>{const a=e.target.closest('a[href]');if(!a||e.ctrlKey||e.met
   const t = k => T[k] ? T[k][lang] : (k === 'Blog' && lang === 'hi' ? 'ब्लॉग' : k === 'Panchayat office' && lang === 'hi' ? 'पंचायत कार्यालय' : k === 'Admissions' && lang === 'hi' ? 'प्रवेश' : k);
   const NAV = [['home', 'nav_home'], ['services', 'nav_services'], ['municipal', 'nav_municipal'], ['tours', 'nav_tours'], ['admissions', 'Admissions'], ['calc', 'nav_calc'], ['govt', 'Govt Vacancies'],['panchayat','Panchayat office'],['blog','Blog']];
   const FOOT_NAV = [['home', 'nav_home'], ['services', 'nav_services'], ['municipal', 'nav_municipal'], ['tours', 'nav_tours'], ['about', 'nav_about'], ['gallery', 'nav_gallery'], ['faq', 'nav_faq'], ['terms', 'nav_terms'], ['contact', 'nav_contact'],['blog','Blog']];
-  const ADM_SUB = [['/shoolini-university-online-admission.html', 'Online degree admission'], ['/himachal-pradesh-admission-entrance-exams-2027-28.html', 'Himachal Pradesh admission 2027-28'], ['/distance-education-admission.html', 'Distance education admission'], ['/services-college-admission-forms.html', 'College admission forms'], ['/services-entrance-exam-registration.html', 'Entrance exam registration'], ['/hp-iti-admission-2027.html', 'HP ITI admission 2027']];
+  const ADM_SUB = [['/shoolini-university-online-admission.html', 'Online degree admission'], ['/himachal-pradesh-admission-entrance-exams-2027-28.html', 'Himachal Pradesh admission 2027-28'], ['/distance-education-admission.html', 'Distance education admission'], ['/services-college-admission-forms.html', 'College admission forms'], ['/services-entrance-exam-registration.html', 'Entrance exam registration'], ['/hp-iti-admission-2027.html', 'HP ITI admission 2027'],['LABEL', 'Online degree courses'],['/online-mba-admission.html', 'Online MBA', 'indent'],['/online-mca-admission.html', 'Online MCA', 'indent'],['/online-bba-admission.html', 'Online BBA', 'indent'],['/online-bca-admission.html', 'Online BCA', 'indent'],['/online-bcom-admission.html', 'Online BCom', 'indent'],['/online-ma-english-admission.html', 'Online MA English', 'indent'],['/online-msc-data-science-admission.html', 'Online MSc Data Science', 'indent']];
   const TOURS_SUB = [['/tours.html', 'nav_tours_all'], ['/tours-kainchi-dham-neem-karoli-baba.html', 'nav_tours_kainchi'], ['/tours-shakti-peeth-yatra.html', 'nav_tours_shakti'], ['/tours-flight-booking.html', 'nav_tours_flight'], ['/tours-cab-booking.html', 'nav_tours_cab'], ['/tours-train-booking.html', 'nav_tours_train'], ['/tours-bus-booking.html', 'nav_tours_bus']];
   const CALC_SUB = [['/calculators.html', 'nav_calc_all'], ['/emi-calculator.html', 'nav_calc_emi'], ['/currency-calculator.html', 'nav_calc_curr'], ['/dob-calculator.html', 'nav_calc_dob']];
   return /*#__PURE__*/React.createElement(LanguageContext.Provider, {
@@ -619,7 +627,7 @@ const onLangLink=e=>{const a=e.target.closest('a[href]');if(!a||e.ctrlKey||e.met
     className: "navwrap"
   }, /*#__PURE__*/React.createElement("nav", null, NAV.map(([id, key]) => (id === 'tours' || id === 'calc' || id === 'admissions') ? /*#__PURE__*/React.createElement("span", {
     key: id,
-    className: "nav-drop" + ((id === 'tours' ? toursOpen : id === 'admissions' ? admOpen : calcOpen) ? " open" : "")
+    className: "nav-drop" + (id === 'admissions' ? " nav-drop-adm" : "") + ((id === 'tours' ? toursOpen : id === 'admissions' ? admOpen : calcOpen) ? " open" : "")
   }, /*#__PURE__*/React.createElement("a", {
     className: page === id ? 'active' : '',
     href: id === 'calc' ? '/emi-calculator.html' + (lang === 'hi' ? '?lang=hi' : '') : pageURL(id),
@@ -635,8 +643,12 @@ const onLangLink=e=>{const a=e.target.closest('a[href]');if(!a||e.ctrlKey||e.met
     "aria-hidden": "true"
   }, "\u25BE")), /*#__PURE__*/React.createElement("span", {
     className: "nav-sub"
-  }, (id === 'tours' ? TOURS_SUB : id === 'admissions' ? ADM_SUB : CALC_SUB).map(([url, tkey]) => /*#__PURE__*/React.createElement("a", {
+  }, (id === 'tours' ? TOURS_SUB : id === 'admissions' ? ADM_SUB : CALC_SUB).map(([url, tkey, ind]) => url === 'LABEL' ? /*#__PURE__*/React.createElement("span", {
+    key: tkey,
+    className: "nav-sub-label"
+  }, t(tkey)) : /*#__PURE__*/React.createElement("a", {
     key: url,
+    className: ind ? 'nav-sub-indent' : '',
     href: id === 'calc' && lang === 'hi' ? url + '?lang=hi' : url
   }, t(tkey))))) : /*#__PURE__*/React.createElement("a", {
     key: id,
