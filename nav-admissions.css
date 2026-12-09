@@ -19,3 +19,10 @@ header .nav-drop-adm .nav-sub a.nav-sub-indent{padding:4px 10px !important;min-h
   header .nav-drop-adm .nav-sub a.nav-sub-indent{padding:8px 10px !important;min-height:40px !important;font-size:12px !important}
   .nav-sub-label{color:rgba(255,255,255,.75)}
 }
+
+/* Red New chip sitting on the top edge of the Admissions row, centred (preview) */
+header .nav-drop-adm{position:relative}
+header .nav-drop-adm>a{position:relative}
+header .nav-drop-adm>a::after{content:"New";position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:#e53935;color:#fff;font-size:9px;font-weight:800;line-height:1;padding:3px 7px;border-radius:8px;letter-spacing:.4px;text-transform:uppercase;z-index:5;box-shadow:0 2px 6px rgba(11,31,77,.18);white-space:nowrap}
+html[lang="hi"] header .nav-drop-adm>a::after{content:"\0928\092F\093E";letter-spacing:0;text-transform:none;font-size:10px}
+@media(max-width:900px){header .nav-drop-adm{margin-top:10px}}
