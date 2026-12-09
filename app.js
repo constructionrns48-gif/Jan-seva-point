@@ -1255,7 +1255,12 @@ function ServiceDetail({
     linkKey: "service:" + name
   }, /*#__PURE__*/React.createElement(LocalText, {
     text: "Enquire on WhatsApp"
-  }))), /*#__PURE__*/React.createElement("div", {
+  }))), /*#__PURE__*/name === "Digital" && /*#__PURE__*/React.createElement("div", {
+    className: "service-card"
+  }, /*#__PURE__*/React.createElement("h2", null, lang === "hi" ? "अपने सेंटर के लिए वेबसाइट चाहिए?" : "Need a website for your centre?"), /*#__PURE__*/React.createElement("p", null, lang === "hi" ? "जन सेवा केंद्र, CSC और साइबर कैफे चलाने वालों के लिए वेबसाइट डिज़ाइन। सेवा पेज, पूछताछ बटन और मोबाइल के लिए तैयार लेउट। पूरी जानकारी उस पेज पर है।" : "Website design for Jan Seva Kendra, CSC and cyber cafe owners. Service pages, an enquiry button and a layout built for phones. The full page explains what is included."), /*#__PURE__*/React.createElement("a", {
+    className: "btn btn-primary",
+    href: "/csc-jan-seva-kendra-website-design.html"
+  }, lang === "hi" ? "वेबसाइट डिज़ाइन देखें" : "See website design for centres")), React.createElement("div", {
     className: "service-bottom-nav"
   }, /*#__PURE__*/React.createElement("button", {
     className: "btn btn-ghost",
