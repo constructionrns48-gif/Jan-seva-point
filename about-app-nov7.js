@@ -376,7 +376,35 @@ const T = {
     en: 'Send on WhatsApp',
     hi: 'WhatsApp पर भेजें'
   }
-};
+,
+  "Online degree admission": {
+    en: 'Online degree admission',
+    hi: 'ऑनलाइन डिग्री एडमिशन'
+  },
+  "Himachal Pradesh admission 2027-28": {
+    en: 'Himachal Pradesh admission 2027-28',
+    hi: 'हिमाचल प्रदेश एडमिशन 2027-28'
+  },
+  "Distance education admission": {
+    en: 'Distance education admission',
+    hi: 'दूरस्थ शिक्षा एडमिशन'
+  },
+  "College admission forms": {
+    en: 'College admission forms',
+    hi: 'कॉलेज प्रवेश फॉर्म'
+  },
+  "Entrance exam registration": {
+    en: 'Entrance exam registration',
+    hi: 'प्रवेश परीक्षा पंजीकरण'
+  },
+  "HP ITI admission 2027": {
+    en: 'HP ITI admission 2027',
+    hi: 'हिमाचल आईटीआई एडमिशन 2027'
+  },
+  "Govt Vacancies": {
+    en: 'Govt Vacancies',
+    hi: 'सरकारी भर्तियाँ'
+  }};
 const SERVICES = [{
   en: ['Aadhaar Card', 'New enrolment, correction & update', 'Mobile, address, biometric & e-KYC assistance at Lok Mitra Kendra'],
   hi: ["Aadhaar कार्ड", "नया नामांकन, सुधार और अपडेट", "मोबाइल, पता, बायोमेट्रिक और ई-केवाईसी सहायता"]
@@ -561,11 +589,12 @@ function App() {
     document.querySelectorAll('[data-whatsapp-web]').forEach(e => e.textContent = tr('Open WhatsApp Web', lang));
 const onLangLink=e=>{const a=e.target.closest('a[href]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const u=new URL(a.href,location.href);if(u.origin===location.origin&&/\.html$|\/$/.test(u.pathname)){if(lang==='hi')u.searchParams.set('lang','hi');else u.searchParams.delete('lang');if(u.href!==a.href){e.preventDefault();location.href=u.href}}};document.addEventListener('click',onLangLink);const onToggle=e=>{if(e.target.matches('details.service-expand')&&e.target.open)document.querySelectorAll('details.service-expand').forEach(d=>{if(d!==e.target)d.open=false})};document.addEventListener('toggle',onToggle,true);const onWA=e=>{const a=e.target.closest('[data-approved-whatsapp]');if(!a)return;let msg=lang==='hi'?HI_ENQUIRY_LINKS.welcome.message:'Welcome to Jan Seva Point, how may I assist you?';try{const t=new URL(a.href,location.href).searchParams.get('text');if(t)msg=t}catch(err){}openWhatsApp(e,msg)};document.addEventListener('click',onWA);return()=>{document.removeEventListener('click',onLangLink);document.removeEventListener('toggle',onToggle,true);document.removeEventListener('click',onWA)};
   }, [lang]);
-  const [page] = useState(window.__PAGE); const [toursOpen, setToursOpen] = useState(false); const [calcOpen, setCalcOpen] = useState(false); const setPage = id => {location.href = pageURL(id);}; const pageURL = id => (id === 'govt' ? '/govt-vacancies.html' : id === 'blog' ? '/blog.html' : id === 'panchayat' ? '/amb-panchayat-list.html' : window.__PATHS[id]) + (lang === 'hi' ? '?lang=hi' : '');
+  const [page] = useState(window.__PAGE); const [toursOpen, setToursOpen] = useState(false); const [calcOpen, setCalcOpen] = useState(false); const [admOpen, setAdmOpen] = useState(false); const setPage = id => {location.href = pageURL(id);}; const pageURL = id => (id === 'govt' ? '/govt-vacancies.html' : id === 'blog' ? '/blog.html' : id === 'panchayat' ? '/amb-panchayat-list.html' : id === 'admissions' ? '/shoolini-university-online-admission.html' : window.__PATHS[id]) + (lang === 'hi' ? '?lang=hi' : '');
   const [detail] = useState(window.__DETAIL || 'Aadhaar/PAN');
-  const t = k => T[k] ? T[k][lang] : (k === 'Blog' && lang === 'hi' ? 'ब्लॉग' : k === 'Panchayat office' && lang === 'hi' ? 'पंचायत कार्यालय' : k);
-  const NAV = [['home', 'nav_home'], ['services', 'nav_services'], ['municipal', 'nav_municipal'], ['tours', 'nav_tours'], ['faq', 'nav_faq'], ['calc', 'nav_calc'], ['govt', 'Govt Vacancies'],['panchayat','Panchayat office'],['blog','Blog']];
+  const t = k => T[k] ? T[k][lang] : (k === 'Blog' && lang === 'hi' ? 'ब्लॉग' : k === 'Panchayat office' && lang === 'hi' ? 'पंचायत कार्यालय' : k === 'Admissions' && lang === 'hi' ? 'प्रवेश' : k);
+  const NAV = [['home', 'nav_home'], ['services', 'nav_services'], ['municipal', 'nav_municipal'], ['tours', 'nav_tours'], ['admissions', 'Admissions'], ['calc', 'nav_calc'], ['govt', 'Govt Vacancies'],['panchayat','Panchayat office'],['blog','Blog']];
   const FOOT_NAV = [['home', 'nav_home'], ['services', 'nav_services'], ['municipal', 'nav_municipal'], ['tours', 'nav_tours'], ['about', 'nav_about'], ['gallery', 'nav_gallery'], ['faq', 'nav_faq'], ['terms', 'nav_terms'], ['contact', 'nav_contact'],['blog','Blog']];
+  const ADM_SUB = [['/shoolini-university-online-admission.html', 'Online degree admission'], ['/himachal-pradesh-admission-entrance-exams-2027-28.html', 'Himachal Pradesh admission 2027-28'], ['/distance-education-admission.html', 'Distance education admission'], ['/services-college-admission-forms.html', 'College admission forms'], ['/services-entrance-exam-registration.html', 'Entrance exam registration'], ['/hp-iti-admission-2027.html', 'HP ITI admission 2027']];
   const TOURS_SUB = [['/tours.html', 'nav_tours_all'], ['/tours-kainchi-dham-neem-karoli-baba.html', 'nav_tours_kainchi'], ['/tours-shakti-peeth-yatra.html', 'nav_tours_shakti'], ['/tours-flight-booking.html', 'nav_tours_flight'], ['/tours-cab-booking.html', 'nav_tours_cab'], ['/tours-train-booking.html', 'nav_tours_train'], ['/tours-bus-booking.html', 'nav_tours_bus']];
   const CALC_SUB = [['/calculators.html', 'nav_calc_all'], ['/emi-calculator.html', 'nav_calc_emi'], ['/currency-calculator.html', 'nav_calc_curr'], ['/dob-calculator.html', 'nav_calc_dob']];
   return /*#__PURE__*/React.createElement(LanguageContext.Provider, {
@@ -589,17 +618,17 @@ const onLangLink=e=>{const a=e.target.closest('a[href]');if(!a||e.ctrlKey||e.met
     text: "Lok Mitra Kendra \xB7 Amb & Una"
   })))), /*#__PURE__*/React.createElement("div", {
     className: "navwrap"
-  }, /*#__PURE__*/React.createElement("nav", null, NAV.map(([id, key]) => (id === 'tours' || id === 'calc') ? /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("nav", null, NAV.map(([id, key]) => (id === 'tours' || id === 'calc' || id === 'admissions') ? /*#__PURE__*/React.createElement("span", {
     key: id,
-    className: "nav-drop" + ((id === 'tours' ? toursOpen : calcOpen) ? " open" : "")
+    className: "nav-drop" + ((id === 'tours' ? toursOpen : id === 'admissions' ? admOpen : calcOpen) ? " open" : "")
   }, /*#__PURE__*/React.createElement("a", {
     className: page === id ? 'active' : '',
     href: id === 'calc' ? '/emi-calculator.html' + (lang === 'hi' ? '?lang=hi' : '') : pageURL(id),
     onClick: e => {
-      if (window.innerWidth <= 900 && !(id === 'tours' ? toursOpen : calcOpen)) {
+      if (window.innerWidth <= 900 && !(id === 'tours' ? toursOpen : id === 'admissions' ? admOpen : calcOpen)) {
         e.preventDefault();
         e.stopPropagation();
-        (id === 'tours' ? setToursOpen : setCalcOpen)(true);
+        (id === 'tours' ? setToursOpen : id === 'admissions' ? setAdmOpen : setCalcOpen)(true);
       }
     }
   }, t(key), /*#__PURE__*/React.createElement("span", {
@@ -607,7 +636,7 @@ const onLangLink=e=>{const a=e.target.closest('a[href]');if(!a||e.ctrlKey||e.met
     "aria-hidden": "true"
   }, "\u25BE")), /*#__PURE__*/React.createElement("span", {
     className: "nav-sub"
-  }, (id === 'tours' ? TOURS_SUB : CALC_SUB).map(([url, tkey]) => /*#__PURE__*/React.createElement("a", {
+  }, (id === 'tours' ? TOURS_SUB : id === 'admissions' ? ADM_SUB : CALC_SUB).map(([url, tkey]) => /*#__PURE__*/React.createElement("a", {
     key: url,
     href: id === 'calc' && lang === 'hi' ? url + '?lang=hi' : url
   }, t(tkey))))) : /*#__PURE__*/React.createElement("a", {
