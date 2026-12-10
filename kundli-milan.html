@@ -209,6 +209,28 @@ details.faq summary{cursor:pointer;font-weight:700;color:#173d68;font-size:14.5p
 details.faq p{margin:8px 0 0;font-size:14px}
 .backhome{display:inline-block;margin-top:8px;font-weight:700}
 .lead{max-width:760px;margin:0 auto 18px;font-size:15px;line-height:1.65;color:#3d4f68;text-align:center}
+
+.print-only{display:none}
+@media print{
+  @page{size:A4;margin:12mm}
+  body.print-ready{font-family:"Noto Sans Devanagari","Nirmala UI","Mangal",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:#111;font-size:10.5pt;line-height:1.5}
+  body.print-ready header,body.print-ready #kundliForm,body.print-ready footer,body.print-ready .actions,body.print-ready .no-print,body.print-ready .prose,body.print-ready .lead,body.print-ready #errorBanner{display:none!important}
+  body.print-ready #result > :not(#printReport){display:none!important}
+  body.print-ready #printReport{display:block!important}
+  body.print-ready .print-block{break-inside:avoid;page-break-inside:avoid;margin:0 0 8mm}
+  body.print-ready .print-en{break-before:page;page-break-before:always}
+  body.print-ready .print-block h2{font-size:15pt;margin:0 0 4mm;color:#173d68;border-bottom:1.5pt solid #173d68;padding-bottom:2mm}
+  body.print-ready .print-chart{break-inside:avoid;page-break-inside:avoid;margin:0 0 4mm}
+  body.print-ready .print-chart h3{font-size:12pt;margin:0 0 1.5mm;color:#173d68}
+  body.print-ready .print-chart p{margin:0 0 1mm}
+  body.print-ready .print-score{font-size:12pt;margin:0 0 4mm}
+  body.print-ready table.print-koota{width:100%;border-collapse:collapse;margin:0 0 4mm;font-size:10pt}
+  body.print-ready table.print-koota th,body.print-ready table.print-koota td{border:0.6pt solid #bbb;padding:1.2mm 2mm;text-align:left}
+  body.print-ready table.print-koota .num{text-align:right}
+  body.print-ready table.print-koota tr.total td{font-weight:700;background:#eef4fb}
+  body.print-ready .print-dosha{margin:0 0 3mm}
+  body.print-ready .print-foot{font-size:8.5pt;color:#444;border-top:0.6pt solid #bbb;padding-top:2mm;margin-top:6mm;break-inside:avoid}
+}
 </style>
 </head>
 
@@ -380,6 +402,9 @@ details.faq p{margin:8px 0 0;font-size:14px}
       The Manglik line here is the Chandra Manglik (Moon) check only. For the Lagna chart, Nadi and Bhakoot cancellation rules
       and the full horoscope, send the report on WhatsApp to Jan Seva Point.
     </p>
+
+
+      <div id="printReport" class="print-only"></div>
   </section>
 
   <section class="card prose" id="how">
@@ -450,6 +475,7 @@ const doshaSummary = document.getElementById("doshaSummary");
 const timeWarning = document.getElementById("timeWarning");
 const whatsappBtn = document.getElementById("whatsappBtn");
 const printBtn = document.getElementById("printBtn");
+const printReport = document.getElementById("printReport");
 const editBtn = document.getElementById("editBtn");
 const resetBtn = document.getElementById("resetBtn");
 
@@ -940,6 +966,83 @@ form.addEventListener("submit", (e) => {
     "",
     `Contact mobile: ${mobileText}`
   ].join("\n");
+
+
+/* --- bilingual print report (print-only; identical from the English and the Hindi page) --- */
+const PRINT_LABELS = {
+  hi: {
+    title: "कुंडली मिलान रिपोर्ट \u2014 36 गुण",
+    score: "स्कोर", groom: "लड़का", bride: "लड़की", name: "नाम", dob: "जन्म तिथि", time: "समय",
+    place: "स्थान", rashi: "राशि", nak: "नक्षत्र", pada: "पाद", manglik: "चंद्र मांगलिक",
+    koota: "कूट", got: "मिले अंक", max: "पूरे", total: "कुल गुण मिलान स्कोर",
+    nadiDosha: "नाड़ी दोष", bhakootDosha: "भकूट दोष", present: "मौजूद", absent: "नहीं",
+    notGiven: "नहीं दिया", timeUnknown: "पता नहीं (12:00 PM लिया गया)",
+    rashiNames: ["मेष","वृषभ","मिथुन","कर्क","सिंह","कन्या","तुला","वृश्चिक","धनु","मकर","कुंभ","मीन"],
+    nakNames: ["अश्विनी","भरणी","कृत्तिका","रोहिणी","मृगशिरा","आर्द्रा","पुनर्वसु","पुष्य","आश्लेषा","मघा","पूर्वा फाल्गुनी","उत्तरा फाल्गुनी","हस्त","चित्रा","स्वाति","विशाखा","अनुराधा","ज्येष्ठा","मूल","पूर्वाषाढ़ा","उत्तराषाढ़ा","श्रवण","धनिष्ठा","शतभिषा","पूर्वा भाद्रपद","उत्तरा भाद्रपद","रेवती"],
+    nadiNames: ["आदि","मध्य","अंत्य"],
+    kootaNames: ["वर्ण","वश्य","तारा","योनी","ग्रह मैत्री","गण","भकूट","नाड़ी"],
+    manglikYes: function (h) { return "चंद्र मांगलिक (चंद्रमा से " + h + "वें भाव में मंगल)"; },
+    manglikNo: function (h) { return "चंद्र मांगलिक नहीं (चंद्रमा से " + h + "वें भाव में मंगल)"; }
+  },
+  en: {
+    title: "Kundli Milan Report \u2014 36 Gun",
+    score: "Score", groom: "Groom", bride: "Bride", name: "Name", dob: "Date of birth", time: "Time",
+    place: "Place", rashi: "Rashi", nak: "Nakshatra", pada: "pada", manglik: "Chandra Manglik",
+    koota: "Koota", got: "Obtained", max: "Max", total: "Total Gun Milan Score",
+    nadiDosha: "Nadi Dosha", bhakootDosha: "Bhakoot Dosha", present: "Present", absent: "None",
+    notGiven: "Not provided", timeUnknown: "Not known (12:00 PM used)",
+    rashiNames: ["Mesha (Aries)","Vrishabha (Taurus)","Mithuna (Gemini)","Karka (Cancer)","Simha (Leo)","Kanya (Virgo)","Tula (Libra)","Vrishchika (Scorpio)","Dhanu (Sagittarius)","Makara (Capricorn)","Kumbha (Aquarius)","Meena (Pisces)"],
+    nakNames: ["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha","Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha","Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"],
+    nadiNames: ["Adi","Madhya","Antya"],
+    kootaNames: ["Varna","Vashya","Tara","Yoni","Graha Maitri","Gana","Bhakoot","Nadi"],
+    manglikYes: function (h) { return "Chandra Manglik (Mars in house " + h + " from the Moon)"; },
+    manglikNo: function (h) { return "No Chandra Manglik (Mars in house " + h + " from the Moon)"; }
+  }
+};
+
+const PRINT_FOOT = '<strong>जन सेवा पॉइंट</strong>, अंब, ऊना, हिमाचल प्रदेश &middot; WhatsApp / कॉल: 8219037234<br>' +
+  'जन सेवा पॉइंट एक निजी लोक मित्र केंद्र सेवा केंद्र है। यह पेज सरकारी वेबसाइट नहीं है और किसी सरकारी कार्यालय से जुड़ा नहीं है।<br>' +
+  '<strong>Jan Seva Point</strong>, Amb, Una, Himachal Pradesh &middot; WhatsApp / Call: 8219037234<br>' +
+  'Jan Seva Point is a private Lok Mitra Kendra service centre. This page is not a government website and is not connected to any government office.';
+
+function printBlockHTML(L) {
+  const charts = [[L.groom, boyChart, "groom"], [L.bride, girlChart, "bride"]];
+  const chartHTML = charts.map(function (c) {
+    const label = c[0], ch = c[1], side = c[2], isBride = side === "bride";
+    const nm = getValue(data, isBride ? "brideName" : "groomName");
+    const dob = isBride ? data.brideDOB : data.groomDOB;
+    const unknown = isBride ? brideUnknown : groomUnknown;
+    const tdisp = unknown ? L.timeUnknown : formatTimeDisplay(isBride ? data.brideTime : data.groomTime, false);
+    const place = placeLine(getValue(data, isBride ? "bridePlace" : "groomPlace"), getValue(data, isBride ? "brideState" : "groomState"), getValue(data, isBride ? "brideCountry" : "groomCountry"), L.notGiven);
+    const mang = ch.isChandraManglik ? L.manglikYes(ch.marsHouseFromMoon) : L.manglikNo(ch.marsHouseFromMoon);
+    return '<div class="print-chart"><h3>' + label + '</h3>' +
+      '<p><strong>' + L.name + ':</strong> ' + escapeHTML(nm) + '</p>' +
+      '<p><strong>' + L.dob + ':</strong> ' + escapeHTML(dob) + ' &nbsp;|&nbsp; <strong>' + L.time + ':</strong> ' + escapeHTML(tdisp) + '</p>' +
+      '<p><strong>' + L.place + ':</strong> ' + escapeHTML(place) + '</p>' +
+      '<p><strong>' + L.rashi + ':</strong> ' + L.rashiNames[ch.rashi] + ' &nbsp;|&nbsp; <strong>' + L.nak + ':</strong> ' + L.nakNames[ch.nakshatra] + ' (' + L.pada + ' ' + ch.pada + ')</p>' +
+      '<p><strong>' + L.manglik + ':</strong> ' + mang + '</p></div>';
+  }).join("");
+  const rowsHTML = match.rows.map(function (r, i) {
+    return '<tr><td>' + L.kootaNames[i] + '</td><td class="num">' + r.score + '</td><td class="num">' + r.max + '</td></tr>';
+  }).join("");
+  const nadiLine = match.nadiDosha
+    ? L.nadiDosha + ': ' + L.present + ' (' + L.nadiNames[boyChart.nadi] + ' / ' + L.nadiNames[girlChart.nadi] + ')'
+    : L.nadiDosha + ': ' + L.absent;
+  const bhakootLine = match.bhakootDosha ? L.bhakootDosha + ': ' + L.present + ' (0 / 7)' : L.bhakootDosha + ': ' + L.absent;
+  return '<h2>' + L.title + '</h2>' +
+    '<p class="print-score"><strong>' + L.score + ':</strong> ' + match.total + ' / 36</p>' +
+    chartHTML +
+    '<table class="print-koota"><thead><tr><th>' + L.koota + '</th><th class="num">' + L.got + '</th><th class="num">' + L.max + '</th></tr></thead><tbody>' +
+    rowsHTML +
+    '<tr class="total"><td>' + L.total + '</td><td class="num">' + match.total + '</td><td class="num">36</td></tr>' +
+    '</tbody></table>' +
+    '<p class="print-dosha">' + nadiLine + ' &nbsp;|&nbsp; ' + bhakootLine + '</p>';
+}
+
+printReport.innerHTML = '<div class="print-block">' + printBlockHTML(PRINT_LABELS.hi) + '</div>' +
+  '<div class="print-block print-en">' + printBlockHTML(PRINT_LABELS.en) + '</div>' +
+  '<p class="print-foot">' + PRINT_FOOT + '</p>';
+  document.body.classList.add('print-ready');
 
   whatsappBtn.href = "https://wa.me/918219037234?text=" + encodeURIComponent(enquiryText);
 
