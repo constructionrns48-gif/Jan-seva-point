@@ -244,6 +244,10 @@ const T = {
     en: 'Date of Birth Calculator',
     hi: 'जन्मतिथि कैलकुलेटर'
   },
+  nav_calc_kundli: {
+    en: 'Kundli Milan',
+    hi: 'कुंडली मिलान'
+  },
   nav_calc_all: {
     en: 'All Calculators',
     hi: 'सभी कैलकुलेटर'
@@ -596,7 +600,7 @@ const onLangLink=e=>{const a=e.target.closest('a[href]');if(!a||e.ctrlKey||e.met
   const FOOT_NAV = [['home', 'nav_home'], ['services', 'nav_services'], ['municipal', 'nav_municipal'], ['tours', 'nav_tours'], ['about', 'nav_about'], ['gallery', 'nav_gallery'], ['faq', 'nav_faq'], ['terms', 'nav_terms'], ['contact', 'nav_contact'],['blog','Blog']];
   const ADM_SUB = [['/shoolini-university-online-admission.html', 'Online degree admission'], ['/himachal-pradesh-admission-entrance-exams-2027-28.html', 'Himachal Pradesh admission 2027-28'], ['/distance-education-admission.html', 'Distance education admission'], ['/services-college-admission-forms.html', 'College admission forms'], ['/services-entrance-exam-registration.html', 'Entrance exam registration'], ['/hp-iti-admission-2027.html', 'HP ITI admission 2027']];
   const TOURS_SUB = [['/tours.html', 'nav_tours_all'], ['/tours-kainchi-dham-neem-karoli-baba.html', 'nav_tours_kainchi'], ['/tours-shakti-peeth-yatra.html', 'nav_tours_shakti'], ['/tours-flight-booking.html', 'nav_tours_flight'], ['/tours-cab-booking.html', 'nav_tours_cab'], ['/tours-train-booking.html', 'nav_tours_train'], ['/tours-bus-booking.html', 'nav_tours_bus']];
-  const CALC_SUB = [['/calculators.html', 'nav_calc_all'], ['/emi-calculator.html', 'nav_calc_emi'], ['/currency-calculator.html', 'nav_calc_curr'], ['/dob-calculator.html', 'nav_calc_dob']];
+  const CALC_SUB = [['/calculators.html', 'nav_calc_all'], ['/emi-calculator.html', 'nav_calc_emi'], ['/currency-calculator.html', 'nav_calc_curr'], ['/dob-calculator.html', 'nav_calc_dob'], ['/kundli-milan.html', 'nav_calc_kundli']];
   return /*#__PURE__*/React.createElement(LanguageContext.Provider, {
     value: lang
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("header", null, /*#__PURE__*/React.createElement("div", {
@@ -638,7 +642,7 @@ const onLangLink=e=>{const a=e.target.closest('a[href]');if(!a||e.ctrlKey||e.met
     className: "nav-sub"
   }, (id === 'tours' ? TOURS_SUB : id === 'admissions' ? ADM_SUB : CALC_SUB).map(([url, tkey]) => /*#__PURE__*/React.createElement("a", {
     key: url,
-    href: id === 'calc' && lang === 'hi' ? url + '?lang=hi' : url
+    href: url === '/kundli-milan.html' && lang === 'hi' ? '/kundli-milan-hi.html' : id === 'calc' && lang === 'hi' ? url + '?lang=hi' : url
   }, t(tkey))))) : /*#__PURE__*/React.createElement("a", {
     key: id,
     className: page === id ? 'active' : '',
