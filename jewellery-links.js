@@ -4,6 +4,7 @@
    Runs after the React app has rendered, same pattern as ask-fab.js. */
 (function () {
   var PAGE = '/artificial-jewellery.html';
+  var FIND = '/find-service.html';
   var IMG = '/assets/jewellery/gold-necklace-set.jpg';
 
   function addStyle() {
@@ -23,6 +24,10 @@
       + 'font-weight:700;font-size:.9rem;padding:12px 18px;border-radius:999px;min-height:44px;'
       + 'display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}'
       + '.jsp-jw-btn:hover,.jsp-jw-btn:focus{background:var(--navy-2,#153a8a);color:#fff}'
+      + '.search-concept .sc-proof{display:none!important}'
+      + '.jsp-all-link{margin:10px 0 0!important;font-size:14px!important}'
+      + '.jsp-all-link a{display:inline-flex;align-items:center;min-height:44px;color:#bfef74;font-weight:700;text-decoration:none}'
+      + '.jsp-all-link a:hover,.jsp-all-link a:focus-visible{text-decoration:underline}'
       + '@media(max-width:700px){'
       + '.jsp-jw-inner{flex-wrap:wrap;gap:12px;padding:12px 14px}'
       + '.jsp-jw-inner img{width:72px;height:72px}'
@@ -67,13 +72,28 @@
     var lists = document.querySelectorAll('.footer-links');
     for (var i = 0; i < lists.length; i++) {
       var list = lists[i];
+      if (list.querySelector('a[href="' + PAGE + '"]') && list.querySelector('a[href="' + FIND + '"]')) continue;
+      var btn = list.querySelector('button');
+      if (!list.querySelector('a[href="' + FIND + '"]')) {
+        var f = document.createElement('a');
+        f.href = FIND;
+        f.textContent = 'Find a service';
+        if (btn) { list.insertBefore(f, btn); } else { list.appendChild(f); }
+      }
       if (list.querySelector('a[href="' + PAGE + '"]')) continue;
       var a = document.createElement('a');
       a.href = PAGE;
       a.textContent = 'Artificial jewellery';
-      var btn = list.querySelector('button');
       if (btn) { list.insertBefore(a, btn); } else { list.appendChild(a); }
     }
+  }
+
+  function addAllLink(sec) {
+    if (sec.querySelector('.jsp-all-link')) return;
+    var p = document.createElement('p');
+    p.className = 'jsp-all-link';
+    p.innerHTML = '<a href="' + FIND + '">See all services &rsaquo;</a>';
+    sec.appendChild(p);
   }
 
   function onHome() {
@@ -93,6 +113,12 @@
   function start() {
     addStyle();
     addFooterLink();
+    if (onHome()) {
+      when('.search-concept', function (sec) {
+        addAllLink(sec);
+        new MutationObserver(function () { addAllLink(sec); }).observe(sec, { childList: true });
+      });
+    }
     when('.jsp-footer', function (footer) {
       addFooterLink();
       if (!onHome()) return;
