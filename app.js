@@ -612,8 +612,10 @@ const onLangLink=e=>{const a=e.target.closest('a[href]');if(!a||e.ctrlKey||e.met
     value: lang
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("header", null, /*#__PURE__*/React.createElement("div", {
     className: "bar"
-  }, /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("a", {
     className: "brand",
+    href: "/",
+    "aria-label": "Jan Seva Point home",
     onClick: () => setPage('home')
   }, /*#__PURE__*/React.createElement("img", {
     className: "mark",
