@@ -76,3 +76,7 @@ main img,main video{max-width:100%}
  .jsp-footer-grid,.jsp-footer-bottom{padding-right:54px}
  .approved-content .hero h1{font-size:26px}
 }
+
+/* one clear control: hide the browser own cancel button on the search field, the site draws its own X */
+.sc-value::-webkit-search-cancel-button,.sc-value::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.sc-value::-ms-clear,.sc-value::-ms-reveal{display:none;width:0;height:0}
