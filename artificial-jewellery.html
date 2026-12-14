@@ -66,24 +66,6 @@
 
 body{font-family:Arial,sans-serif;background:var(--cream);color:var(--text)}
 
-header{
-
- background:var(--dark);color:white;padding:18px 5%;
-
- display:flex;justify-content:space-between;align-items:center;
-
- position:sticky;top:0;z-index:10
-
-}
-
-.logo{font-family:Georgia,serif;font-size:23px;color:#e8c27f}
-
-.logo small{display:block;font:10px Arial;letter-spacing:3px;color:white}
-
-.header-btn{background:var(--gold);color:#24140e;padding:10px 16px;
-
- border-radius:30px;text-decoration:none;font-size:13px;font-weight:bold}
-
 .hero{
 
  min-height:330px;display:flex;align-items:center;justify-content:center;
@@ -236,8 +218,6 @@ footer{background:#160d09;color:#d9c8b7;text-align:center;padding:28px 15px;font
 
 @media(max-width:600px){
 
- header{padding:14px 4%}.logo{font-size:19px}
-
  .hero{min-height:290px}
 
  .section{padding:35px 4%}
@@ -265,18 +245,66 @@ footer{background:#160d09;color:#d9c8b7;text-align:center;padding:28px 15px;font
 
 </style>
 
+<style>
+.jsp-back-bar{background:#fffaf2;padding:12px 5%}
+.jsp-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#0b1f4d;text-decoration:none;border:1px solid #e2e8f0;background:#fff;padding:8px 14px;border-radius:999px;min-height:40px}
+.jsp-back:hover{border-color:#c9d4e6;background:#f7f9fd}
+@media(max-width:600px){.jsp-back-bar{padding:10px 4%}}
+</style>
 </head>
 
 <body>
+<link href="/home-fonts-nov8.css" rel="stylesheet">
+<style id="jsp-site-header">
+/* Jan Seva Point site header, copied from https://jansevapoint.shop/ (header block and rules as served). */
+header{--navy:#0b1f4d;--navy-2:#153a8a;--gold:#3b9ef0;--gold-2:#6ec1ff;--paper:#f4f7fc;--ink:#141a26;--ink-soft:#4a5568;--line:#e2e8f0;--card:#fff;--shadow:0 4px 20px rgba(11,31,77,.08);--shadow-lg:0 12px 40px rgba(11,31,77,.14);--radius:14px;--tr:.28s cubic-bezier(.4,0,.2,1);font-family:'Noto Sans','Noto Sans Devanagari',system-ui,sans-serif;line-height:1.6}
+header{position:sticky;top:0;z-index:100;padding:calc(14px + env(safe-area-inset-top,0px)) 0 14px;background:linear-gradient(120deg,#071536 0%,#0b1f4d 40%,#153a8a 100%);color:#fff;box-shadow:0 6px 30px rgba(7,21,54,.4);border-bottom:2px solid rgba(59,158,240,.35)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 20px;max-width:1080px;margin:0 auto;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer}
+.brand .mark{width:48px;height:48px;border-radius:12px;object-fit:contain;background:#fff;padding:2px;box-shadow:0 3px 12px rgba(0,0,0,.25),0 0 0 2px rgba(110,193,255,.4);flex-shrink:0}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-size:1.35rem;font-weight:700;background:linear-gradient(90deg,#ffffff 0%,#6ec1ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:0.01em;font-family:'Space Grotesk',system-ui,sans-serif}
+.brand-tag{font-size:.68rem;font-weight:600;color:rgba(255,255,255,.7);letter-spacing:.06em;text-transform:uppercase}
+.navwrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav{display:flex;gap:3px;flex-wrap:wrap}
+nav a{background:transparent;border:none;color:rgba(255,255,255,.88);font-size:.9rem;padding:8px 14px;border-radius:9px;font-weight:700;text-decoration:none;font-family:'Space Grotesk',sans-serif;display:inline-block}
+nav a.active{background:linear-gradient(135deg,rgba(59,158,240,.4),rgba(110,193,255,.25));color:#fff;box-shadow:0 0 0 1px rgba(110,193,255,.35)}
+.nav-drop{position:relative;display:inline-flex}
+.nav-drop>a{display:inline-flex;align-items:center}
+.nav-caret{margin-left:5px;font-size:.62rem}
+.nav-sub{display:none;position:absolute;top:100%;left:0;min-width:230px;background:#fff;border-radius:12px;box-shadow:0 14px 44px rgba(11,31,77,.22);padding:8px;z-index:300;flex-direction:column;text-align:left}
+.nav-sub a{display:block;padding:11px 14px;color:#141a26 !important;font-weight:600 !important;border-radius:8px;font-size:.9rem;min-height:44px;line-height:1.3;background:transparent !important;box-shadow:none !important}
+.nav-sub a:hover{background:#eef4fc !important}
+.nav-sub-label{display:block;padding:11px 14px 3px;font-size:.74rem;font-weight:800;color:#67789a;text-transform:uppercase;letter-spacing:.05em}
+.nav-sub-indent{margin-left:14px}
+#langToggle{border:1.5px solid rgba(110,193,255,.45);background:rgba(59,158,240,.15);color:#fff;padding:7px 14px;border-radius:100px;font-size:.8rem;font-weight:600;cursor:pointer;font-family:inherit}
+.nav-drop:hover .nav-sub,.nav-drop:focus-within .nav-sub,.nav-drop.open .nav-sub{display:flex}
+.brand{font-family:'Space Grotesk',system-ui,sans-serif;letter-spacing:-.02em}
+@media (max-width:760px){header .bar{gap:10px}.brand-name{font-size:1.1rem}.brand-tag{font-size:.62rem}}
+@media (max-width:400px){.brand .mark{width:40px;height:40px}}
+@media(max-width:900px){.nav-drop:hover .nav-sub,.nav-drop:focus-within .nav-sub{display:none}.nav-drop.open{width:100%;flex-direction:column;align-items:flex-start}.nav-drop.open .nav-sub{display:flex}.nav-sub{position:static;width:100%;box-shadow:none;background:rgba(255,255,255,.1);margin-top:2px;border-radius:10px;min-width:200px}.nav-sub a{color:#fff !important;min-height:44px}}
 
-<header>
+/* Compact mobile header: language control beside the brand, menu below. */
+@media(max-width:760px){
+ header{padding:calc(8px + env(safe-area-inset-top,0px)) 0 8px}
+ header .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;padding:0 14px}
+ header .brand{grid-column:1;grid-row:1;gap:8px;min-width:0}
+ header .brand .mark{width:38px;height:38px;border-radius:10px}
+ header .brand-name{font-size:1.04rem}
+ header .brand-tag{font-size:.52rem;letter-spacing:.035em}
+ header .navwrap{display:contents}
+ header #langToggle{grid-column:2;grid-row:1;padding:6px 10px;min-height:44px;white-space:nowrap;font-size:.76rem}
+ header nav{grid-column:1/-1;grid-row:2;gap:2px;justify-content:flex-start}
+ header nav a{font-size:.8rem;padding:5px 10px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+}
+@media(max-width:350px){header .brand-name{font-size:.95rem}header .brand-tag{font-size:.46rem}header nav a{padding:5px 8px;font-size:.76rem}}
+</style>
+<header><div class="bar"><div class="brand"><img alt="Jan Seva Point Logo" class="mark" src="home-original-nov7-7.png"/><div class="brand-text"><span class="brand-name">Jan Seva Point</span><span class="brand-tag">the local centre in Amb &amp; Una</span></div></div><div class="navwrap"><nav><a class="" href="/">Home</a><a class="" href="/services.html">Services</a><a class="" href="/services-municipal.html">Municipal Services</a><span class="nav-drop"><a class="" href="/tours.html">Tours<span aria-hidden="true" class="nav-caret">▾</span></a><span class="nav-sub"><a href="/tours.html">All Tours &amp; Travel</a><a href="/tours-kainchi-dham-neem-karoli-baba.html">Kainchi Dham Package</a><a href="/tours-shakti-peeth-yatra.html">Shakti Peeth Yatra</a><a href="/tours-flight-booking.html">Flight Booking</a><a href="/tours-cab-booking.html">Cab Booking</a><a href="/tours-train-booking.html">Train Booking</a><a href="/tours-bus-booking.html">Bus Booking</a><a href="/tourist-visa-assistance.html">Tourist Visa</a></span></span><a class="" href="/faq.html">FAQ</a><span class="nav-drop"><a class="" href="/emi-calculator.html">Calculator<span aria-hidden="true" class="nav-caret">▾</span></a><span class="nav-sub"><a href="/calculators.html">All Calculators</a><a href="/emi-calculator.html">EMI Calculator</a><a href="/currency-calculator.html">Currency Calculator</a><a href="/dob-calculator.html">Date of Birth Calculator</a><a href="/kundli-milan.html">Kundli Milan</a></span></span><a class="" href="/govt-vacancies.html">Govt Vacancies</a><a class="" href="/amb-panchayat-list.html">Panchayat office</a><a class="" href="/blog.html">Blog</a><span class="nav-drop nav-drop-adm"><a href="/shoolini-university-online-admission.html">Admissions<span class="nav-caret" aria-hidden="true">▾</span></a><span class="nav-sub"><a href="/shoolini-university-online-admission.html">Online degree admission</a><a href="/himachal-pradesh-admission-entrance-exams-2027-28.html">Himachal Pradesh admission 2027-28</a><a href="/distance-education-admission.html">Distance education admission</a><a href="/services-college-admission-forms.html">College admission forms</a><a href="/services-entrance-exam-registration.html">Entrance exam registration</a><a href="/hp-iti-admission-2027.html">HP ITI admission 2027</a><span class="nav-sub-label">Online degree courses</span><a class="nav-sub-indent" href="/online-mba-admission.html">Online MBA</a><a class="nav-sub-indent" href="/online-mca-admission.html">Online MCA</a><a class="nav-sub-indent" href="/online-bba-admission.html">Online BBA</a><a class="nav-sub-indent" href="/online-bca-admission.html">Online BCA</a><a class="nav-sub-indent" href="/online-bcom-admission.html">Online BCom</a><a class="nav-sub-indent" href="/online-ma-english-admission.html">Online MA English</a><a class="nav-sub-indent" href="/online-msc-data-science-admission.html">Online MSc Data Science</a></span></span></nav></div></div></header>
 
- <div class="logo">JAN SEVA POINT<small>PREMIUM COLLECTION</small></div>
 
- <a class="header-btn" href="#categories">SHOP NOW</a>
 
-</header>
 
+<div class="jsp-back-bar"><a class="jsp-back" href="/">&#8592; Back to Home</a></div>
 <section class="hero">
 
  <div>
