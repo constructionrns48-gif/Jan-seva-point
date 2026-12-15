@@ -57,3 +57,7 @@ window.JSP_APPROVED["online-mba-admission.html"]+="<div class=\"jsp-contextual-n
 
 /* SBI cluster (15 Dec) */
 window.JSP_APPROVED["services-new-bank-account-opening-assistance.html"]+="<p>SBI recruitment 2026 risk specialist: for the notice, eligibility and dates, read <a href=\"/sbi-risk-specialist-recruitment-2026.html\">SBI Risk Specialist recruitment 2026</a>.</p>";
+
+/* Related pages block (15 Dec) */
+window.JSP_APPROVED["services-municipal-property-tax.html"]+="<section class=\"panel jsp-related-pages\"><h2>Related pages</h2><ul><li><a href=\"/services-municipal.html\">Municipal Services</a></li><li><a href=\"/services-municipal-garbage-collection.html\">Municipal Garbage Collection</a></li><li><a href=\"/services-municipal-property-ownership-records.html\">Municipal Property Ownership Records</a></li></ul></section>";
+window.JSP_APPROVED["services-birth-certificate.html"]+="<section class=\"panel jsp-related-pages\"><h2>Related pages</h2><ul><li><a href=\"/services-income-certificate.html\">Income Certificate</a></li><li><a href=\"/services-marriage-certificate.html\">Marriage Certificate</a></li><li><a href=\"/services-bonafide-certificate.html\">Bonafide Certificate</a></li></ul></section>";
