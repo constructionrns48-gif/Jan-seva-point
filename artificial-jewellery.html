@@ -833,6 +833,40 @@ renderProducts();
  window.addEventListener('load',watch);
 })();
 </script>
+<style id="jewel-style">
+#jewel-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:6}
+#jewel-layer svg{position:absolute;top:-8vh;color:#c99b52;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;animation-name:jfall;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
+@keyframes jfall{from{transform:translate3d(0,-8vh,0) rotate(var(--rot,0deg))}to{transform:translate3d(var(--dx,0px),108vh,0) rotate(var(--rot,0deg))}}
+@media (prefers-reduced-motion:reduce){#jewel-layer{display:none}}
+</style>
+<script id="jewel-script">
+(function(){
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var icons=[
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="15" r="6"/><path d="M9.5 8.5 12 5l2.5 3.5H9.5"/></svg>',
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="2"/><path d="M8 9h8l-1 4a3 3 0 0 1-6 0z"/><path d="M10 15v1M12 15v1.7M14 15v1"/></svg>',
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="11" rx="7" ry="4.2"/><ellipse cx="12" cy="15" rx="7" ry="4.2"/><path d="M12 3v2"/></svg>',
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4c0 6 3 9 7 9s7-3 7-9"/><path d="M12 13v3"/><circle cx="12" cy="18.5" r="2.5"/></svg>'
+  ];
+  var layer=document.createElement('div');layer.id='jewel-layer';layer.setAttribute('aria-hidden','true');
+  var frag=document.createDocumentFragment();
+  for(var i=0;i<20;i++){
+    var w=document.createElement('span');
+    w.innerHTML=icons[i%icons.length];
+    var s=w.firstChild;
+    var size=12+Math.round(Math.random()*8);
+    s.style.width=size+'px';s.style.height=size+'px';
+    s.style.left=(Math.random()*100).toFixed(2)+'%';
+    s.style.opacity=(0.28+Math.random()*0.32).toFixed(2);
+    s.style.setProperty('--dx',(Math.random()*80-40).toFixed(0)+'px');
+    s.style.setProperty('--rot',(Math.random()*30-15).toFixed(0)+'deg');
+    s.style.animationDuration=(11+Math.random()*9).toFixed(1)+'s';
+    s.style.animationDelay=(-Math.random()*20).toFixed(1)+'s';
+    frag.appendChild(s);
+  }
+  layer.appendChild(frag);document.body.appendChild(layer);
+})();
+</script>
 </body>
 
 </html>
