@@ -243,6 +243,26 @@ footer{background:#160d09;color:#d9c8b7;text-align:center;padding:28px 15px;font
 
 }
 
+
+/* subtle motion: scroll fade-in + light image zoom on hover */
+html.js-motion .reveal{opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .45s ease}
+html.js-motion .reveal.in{opacity:1;transform:translateY(0)}
+.product img,.category img{transition:transform .35s ease}
+.product:hover img,.category:hover img{transform:scale(1.04)}
+@media (prefers-reduced-motion: reduce){
+ html.js-motion .reveal{opacity:1;transform:none;transition:none}
+ .product img,.category img{transition:none}
+ .product:hover img,.category:hover img{transform:none}
+}
+
+/* banner: his video alone, heading and button below it */
+.hero{position:relative;overflow:hidden;isolation:isolate;background:#120a07;padding:0;min-height:0;display:block}
+.hero-video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#120a07}
+.hero-copy{text-align:center;padding:34px 20px 12px;background:var(--cream)}
+.hero-copy .tag{letter-spacing:4px;color:#8a5a2b;font-size:11px;font-weight:bold}
+.hero-copy h1{font-family:Georgia,serif;font-size:clamp(28px,4.6vw,44px);color:var(--dark);margin:12px 0}
+.hero-copy p{color:#5a4034;line-height:1.8;max-width:620px;margin:0 auto}
+.hero-copy a{display:inline-block;background:var(--gold);color:#24140e;padding:14px 26px;margin-top:20px;text-decoration:none;border-radius:30px;font-weight:bold}
 </style>
 
 <style>
@@ -311,19 +331,25 @@ nav a.active{background:linear-gradient(135deg,rgba(59,158,240,.4),rgba(110,193,
 <div class="jsp-back-bar"><a class="jsp-back" href="/">&#8592; Back to Home</a></div>
 <section class="hero">
 
- <div>
+ <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="hero-jewellery-poster.jpg" aria-hidden="true" tabindex="-1">
 
-  <div class="tag">ELEGANCE • BEAUTY • STYLE</div>
+  <source src="hero-jewellery.mp4" type="video/mp4">
 
-  <h1>Jewellery That Defines You</h1>
+ </video>
 
-  <p>Discover beautiful artificial jewellery for every occasion.<br>
+</section>
 
-  Premium looks. Affordable prices. Easy ordering.</p>
+<section class="hero-copy">
 
-  <a href="#categories">EXPLORE COLLECTION</a>
+ <div class="tag">ELEGANCE • BEAUTY • STYLE</div>
 
- </div>
+ <h1>Jewellery That Defines You</h1>
+
+ <p>Discover beautiful artificial jewellery for every occasion.<br>
+
+ Premium looks. Affordable prices. Easy ordering.</p>
+
+ <a href="#categories">EXPLORE COLLECTION</a>
 
 </section>
 
@@ -785,6 +811,28 @@ renderProducts();
 
 </script>
 
+<script>
+(function(){
+ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ if(!('IntersectionObserver' in window)) return;
+ document.documentElement.classList.add('js-motion');
+ var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+ },{threshold:0.08, rootMargin:'0px 0px -6% 0px'});
+ function watch(){
+  var vh=window.innerHeight||800;
+  document.querySelectorAll('.product,.category,.faq-item,.section .heading').forEach(function(el){
+   if(el.classList.contains('reveal')) return;
+   var r=el.getBoundingClientRect();
+   if(r.top < vh*0.92){ el.classList.add('reveal','in'); }
+   else { el.classList.add('reveal'); io.observe(el); }
+  });
+ }
+ watch();
+ if('MutationObserver' in window){ new MutationObserver(watch).observe(document.body,{childList:true,subtree:true}); }
+ window.addEventListener('load',watch);
+})();
+</script>
 </body>
 
 </html>
