@@ -11,23 +11,31 @@
     if (document.getElementById('jsp-jw-style')) return;
     var css = ''
       + '.jsp-jw-strip{box-sizing:border-box;max-width:none}'
-      + '.jsp-jw-inner{display:flex;align-items:center;gap:18px;background:var(--card,#fff);'
-      + 'border:1px solid var(--line,#e2e8f0);border-radius:var(--radius,14px);'
+      + '.jsp-jw-inner{display:flex;align-items:center;gap:18px;background:#f8cb46;'
+      + 'border:1px solid #e5ba33;border-radius:var(--radius,14px);'
       + 'box-shadow:var(--shadow,0 4px 20px rgba(11,31,77,.08));padding:14px 18px}'
       + '.jsp-jw-inner img{width:96px;height:96px;object-fit:cover;border-radius:10px;flex:0 0 auto;display:block}'
       + '.jsp-jw-copy{flex:1 1 auto;min-width:0}'
       + '.jsp-jw-kicker{margin:0;font-size:.68rem;font-weight:800;letter-spacing:.08em;'
-      + 'text-transform:uppercase;color:#67789a}'
+      + 'text-transform:uppercase;color:#6b5a1e}'
       + '.jsp-jw-copy h2{margin:2px 0 4px;font-size:1.25rem;line-height:1.25;color:var(--navy,#0b1f4d)}'
       + '.jsp-jw-copy p{margin:0;color:var(--ink-soft,#4a5568);font-size:.9rem;line-height:1.5}'
-      + '.jsp-jw-btn{flex:0 0 auto;background:var(--navy,#0b1f4d);color:#fff;text-decoration:none;'
-      + 'font-weight:700;font-size:.9rem;padding:12px 18px;border-radius:999px;min-height:44px;'
+      + '.jsp-jw-btn{flex:0 0 auto;background:var(--lime,#bfef74);color:var(--deep,#302342);text-decoration:none;'
+      + 'font-weight:800;font-size:.9rem;padding:12px 20px;border-radius:999px;min-height:44px;'
+      + 'border:1px solid #a8dc5b;box-shadow:0 6px 16px rgba(48,35,66,.18);'
       + 'display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}'
-      + '.jsp-jw-btn:hover,.jsp-jw-btn:focus{background:var(--navy-2,#153a8a);color:#fff}'
+      + '.jsp-jw-btn:hover,.jsp-jw-btn:focus{background:#b3e95f;color:var(--deep,#302342);text-decoration:none}'
       + '.search-concept .sc-proof{display:none!important}'
       + '.jsp-all-link{margin:10px 0 0!important;font-size:14px!important}'
       + '.jsp-all-link a{display:inline-flex;align-items:center;min-height:44px;color:#bfef74;font-weight:700;text-decoration:none}'
       + '.jsp-all-link a:hover,.jsp-all-link a:focus-visible{text-decoration:underline}'
+      + '.jsp-jw-in-hero{margin:10px 0 0!important;padding:0!important}'
+      + '.jsp-jw-in-hero .jsp-jw-inner{flex-wrap:wrap;gap:14px}'
+      + '.jsp-jw-in-hero .jsp-jw-copy{flex:1 1 55%}'
+      + '.jsp-jw-in-hero .jsp-jw-btn{flex:1 1 100%;width:100%}'
+      + '.jsp-jw-in-hero .jsp-jw-kicker{color:#6b5a1e!important}'
+      + '.jsp-jw-in-hero .jsp-jw-copy h2{color:#0b1f4d!important}'
+      + '.jsp-jw-in-hero .jsp-jw-copy p{color:#4a5568!important}'
       + '@media(max-width:700px){'
       + '.jsp-jw-inner{flex-wrap:wrap;gap:12px;padding:12px 14px}'
       + '.jsp-jw-inner img{width:72px;height:72px}'
@@ -98,7 +106,7 @@
 
   function onHome() {
     var p = location.pathname;
-    return p === '/' || p === '/index.html' || p === '';
+    return p === '/' || p === '/index.html' || p === '' || /\/index\.html$/.test(p);
   }
 
   function when(selector, cb) {
@@ -108,6 +116,17 @@
       if (el) { clearInterval(iv); cb(el); return; }
       if (++tries > 60) { clearInterval(iv); }
     }, 200);
+  }
+
+  function placeJewelleryCard() {
+    var travel = document.querySelector('.hero-travel') || document.querySelector('.hero-art');
+    if (!travel) return;
+    var existing = document.querySelector('.jsp-jw-strip');
+    if (existing && existing.previousElementSibling === travel) return;
+    if (existing) existing.parentNode.removeChild(existing);
+    var strip = buildStrip();
+    strip.classList.add('jsp-jw-in-hero');
+    travel.insertAdjacentElement('afterend', strip);
   }
 
   function start() {
@@ -121,15 +140,13 @@
     }
     when('.jsp-footer', function (footer) {
       addFooterLink();
-      if (!onHome()) return;
-      var strip = document.querySelector('.jsp-jw-strip');
-      if (!strip) {
-        strip = buildStrip();
-        footer.parentNode.insertBefore(strip, footer);
-        window.addEventListener('resize', function () { fitStrip(strip); });
-      }
-      fitStrip(strip);
     });
+    if (onHome()) {
+      when('.hero-art', function (hero) {
+        placeJewelleryCard();
+        new MutationObserver(placeJewelleryCard).observe(hero, { childList: true, subtree: true });
+      });
+    }
   }
 
   if (document.readyState === 'loading') {
