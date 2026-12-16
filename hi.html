@@ -373,4 +373,17 @@ header *,header *::before,header *::after{animation:none!important;transition:no
   start();
 })();
 </script>
+<style id="hi-jw-blink-style">
+@keyframes hi-jw-btn-pulse{
+  0%,100%{box-shadow:0 6px 16px rgba(48,35,66,.18),0 0 0 0 rgba(191,239,116,.55)}
+  50%{box-shadow:0 10px 24px rgba(48,35,66,.26),0 0 0 9px rgba(191,239,116,0)}
+}
+@keyframes hi-jw-card-pulse{
+  0%,100%{box-shadow:0 0 0 3px rgba(232,190,74,.62),0 0 34px rgba(255,206,84,.42),0 20px 42px rgba(11,31,77,.34)}
+  50%{box-shadow:0 0 0 3px rgba(255,224,126,.88),0 0 46px rgba(255,214,102,.6),0 20px 42px rgba(11,31,77,.34)}
+}
+.hi-cards .jsp-jw-btn{animation:hi-jw-btn-pulse 2s ease-in-out infinite}
+.hi-cards .jsp-jw-inner{animation:hi-jw-card-pulse 2.1s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.hi-cards .jsp-jw-btn,.hi-cards .jsp-jw-inner{animation:none!important}}
+</style>
 </body></html>
