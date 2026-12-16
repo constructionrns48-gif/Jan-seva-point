@@ -64,6 +64,11 @@
       + '</div>'
       + '<a class="jsp-jw-btn" href="' + PAGE + '">See the collection</a>'
       + '</div>';
+    /* the hero paints its own text colours, so pin these against the gold card */
+    var k = sec.querySelector('.jsp-jw-kicker');
+    if (k) k.style.setProperty('color', '#6b5a1e', 'important');
+    var ps = sec.querySelectorAll('.jsp-jw-copy p');
+    for (var i = 1; i < ps.length; i++) ps[i].style.setProperty('color', '#4a3b12', 'important');
     return sec;
   }
 
