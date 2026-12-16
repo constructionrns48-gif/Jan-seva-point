@@ -112,3 +112,5 @@ html body.plum-home main .banner-slider{display:none!important}
 .plum-home .svc-gallery .svc-tile:nth-child(6)>span[aria-hidden]{background-image:url(svc-aadhaar.svg)!important}
 .plum-home .svc-gallery .svc-tile:nth-child(7)>span[aria-hidden]{background-image:url(svc-formfilling.svg)!important}
 .plum-home .svc-gallery .svc-tile:nth-child(8)>span[aria-hidden]{background-image:url(svc-digital.svg)!important}
+
+.jsp-footer .footer-links a,.jsp-footer .footer-links button,body>footer .footer-links a{white-space:nowrap!important}
