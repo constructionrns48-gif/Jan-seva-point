@@ -1,0 +1,103 @@
+/* Jewellery page gold treatment, 2026-12-17. Styling only: no content, image, price or link changes. */
+
+/* ---- headings ---- */
+.heading h2{
+  font-family:Georgia,'Times New Roman',serif;
+  background-image:linear-gradient(100deg,#5f4713 0%,#8a6a1f 20%,#a9822c 32%,#8a6a1f 48%,#7d5f1b 66%,#5f4713 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.heading small{color:#85621f!important;letter-spacing:.18em}
+.heading:after{content:"";display:block;width:56px;height:2px;background:#c9a24a;margin:16px auto 0}
+.heading p{color:#5b5140}
+
+/* ---- category cards ---- */
+.category{
+  position:relative;background:linear-gradient(180deg,#fffdf8 0%,#fdf6e7 100%);
+  border:1px solid #e2c68a;border-radius:18px;
+  box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 4px #f2e0b4,0 6px 18px rgba(140,105,40,.08)}
+.category:after{content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;
+  background:linear-gradient(118deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.16) 16%,rgba(255,255,255,0) 40%)}
+.category strong{font-family:Georgia,'Times New Roman',serif;color:#0b1f4d;font-size:15px;font-weight:600}
+.category small{color:#8a6d3b}
+.category.active{border-color:#c9a24a;
+  box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 4px #c9a24a,0 10px 24px rgba(140,105,40,.16)}
+
+/* ---- sub category buttons ---- */
+.sub-btn{border:1px solid #c9a24a!important;background:#fffdf8!important;color:#6b5218!important}
+.sub-btn.active,.sub-btn:hover{
+  background:linear-gradient(135deg,#eed9a4 0%,#c9a24a 52%,#f3e3b4 100%)!important;
+  color:#2f2406!important;border-color:#b08d3f!important}
+
+/* ---- all products button ---- */
+.all-btn{border:1px solid #c9a24a!important;color:#6b5218!important;
+  background:linear-gradient(135deg,#fbf3dd 0%,#eed9a4 45%,#f7ecd2 100%)!important}
+.all-btn:hover{background:linear-gradient(135deg,#eed9a4 0%,#c9a24a 55%,#f3e3b4 100%)!important;color:#2f2406!important}
+
+/* ---- product cards ---- */
+.products .product{
+  position:relative;border:1px solid transparent;border-radius:18px;overflow:hidden;
+  background-image:linear-gradient(#fffdf8,#fffdf8),
+    linear-gradient(135deg,#e6d2a6 0%,#fbf1d8 22%,#c9a24a 48%,#f6e8c4 74%,#e6d2a6 100%);
+  background-origin:border-box;background-clip:padding-box,border-box;
+  box-shadow:0 6px 18px rgba(11,31,77,.05)}
+.products .product:after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(118deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.16) 16%,rgba(255,255,255,0) 38%)}
+.products .product small{color:#8a6d3b;letter-spacing:.12em;text-transform:uppercase;font-size:10.5px}
+.products .product h3{font-family:Georgia,'Times New Roman',serif;color:#0b1f4d;font-weight:600;line-height:1.4}
+.products .product img{background:#f6e8cf}
+
+/* ---- order button: polished gold with a static sheen and a sweep on hover ---- */
+.order{position:relative;overflow:hidden;color:#3f3008!important;border:1px solid #c9a24a!important;
+  border-radius:999px!important;font-weight:600;letter-spacing:.03em;
+  background:linear-gradient(135deg,#fbf3dd 0%,#eed9a4 34%,#dcbb75 56%,#f7ecd2 78%,#e2c184 100%)!important}
+.order:before{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.7) 50%,rgba(255,255,255,0) 100%);
+  transform:skewX(-18deg);transition:left .55s ease}
+.order:hover:before{left:125%}
+.order:hover{color:#2f2406!important;border-color:#b08d3f!important;
+  background:linear-gradient(135deg,#eed9a4 0%,#c9a24a 45%,#f7ecd2 72%,#d9b25e 100%)!important}
+
+/* ---- Hindi page cards and buttons ---- */
+.hi-section h2{font-family:Georgia,'Times New Roman',serif;
+  background-image:linear-gradient(100deg,#5f4713 0%,#8a6a1f 20%,#a9822c 32%,#8a6a1f 48%,#7d5f1b 66%,#5f4713 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hi-section h2:after{content:"";display:block;width:52px;height:2px;background:#c9a24a;margin:12px 0 0}
+.jw-hi-card{position:relative;background:linear-gradient(180deg,#fffdf8 0%,#fdf6e7 100%);
+  border:1px solid #e2c68a;border-radius:18px;overflow:hidden;
+  box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 4px #f2e0b4,0 6px 18px rgba(140,105,40,.08)}
+.jw-hi-card:after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(118deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,.14) 16%,rgba(255,255,255,0) 38%)}
+.jw-hi-card span{font-family:Georgia,'Times New Roman',serif;font-weight:600}
+.jw-hi-btn{background:linear-gradient(135deg,#fbf3dd 0%,#eed9a4 34%,#dcbb75 56%,#f7ecd2 78%,#e2c184 100%)!important;
+  color:#3f3008!important;border:1px solid #c9a24a!important}
+.jw-hi-btn.ghost{background:#fffdf8!important;color:#6b5218!important;border:1px solid #c9a24a!important}
+.hi-cta{background:linear-gradient(180deg,#fdf8ec 0%,#f7edd8 60%,#f3e6cd 100%)!important;
+  border:1px solid #c9a24a!important;
+  box-shadow:inset 0 0 0 4px #fdf8ec,inset 0 0 0 5px #e2c68a!important}
+
+/* ---- floating WhatsApp pill: a bottom bar on phones so it never sits on a card ---- */
+@media (max-width:820px){
+  .float{left:0!important;right:0!important;bottom:0!important;border-radius:0!important;
+    padding:13px 16px!important;text-align:center;
+    background:linear-gradient(135deg,#eed9a4 0%,#c9a24a 55%,#f3e3b4 100%)!important;
+    color:#2f2406!important;font-weight:700;letter-spacing:.02em;
+    box-shadow:0 -6px 18px rgba(0,0,0,.18);z-index:30}
+  .action-dock{left:0!important;right:0!important;bottom:0!important;width:100%!important;
+    flex-direction:row!important;justify-content:space-around;align-items:center;gap:6px!important;
+    padding:8px 10px!important;border:0!important;border-radius:0!important;
+    background:linear-gradient(135deg,#eed9a4 0%,#c9a24a 55%,#f3e3b4 100%)!important;
+    box-shadow:0 -6px 18px rgba(0,0,0,.18);z-index:30}
+  body:has(.float),body:has(.action-dock){padding-bottom:58px}
+}
+
+/* keep every product button on one line and every card in a row the same height */
+.products .product{height:100%}
+.products .product .order{display:flex;align-items:center;justify-content:center;width:100%;
+  box-sizing:border-box;white-space:nowrap;text-align:center}
+@media (max-width:520px){
+  .products .product .order{font-size:12px;padding:10px 8px;letter-spacing:0;min-height:42px}
+}
+
+/* card rows: equal height cards with the button pinned to the bottom */
+.products .product{display:flex;flex-direction:column}
+.products .product>.product-info{display:flex;flex-direction:column;flex:1}
+.products .product .order{margin-top:auto}
