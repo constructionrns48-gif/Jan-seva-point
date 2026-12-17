@@ -2,6 +2,9 @@
   if(window.__JSP_LEAD_TRACKING__) return;
   window.__JSP_LEAD_TRACKING__=true;
 
+  // Sends only: page_path (no query/hash), a fixed lead_type, and a short
+  // button_label from data-lead-label / aria-label / visible text.
+  // No link URLs, no full page URLs, no prefilled message text.
   function send(name, params){
     try{
       if(typeof window.gtag==='function'){ window.gtag('event', name, params); }
@@ -9,32 +12,25 @@
     }catch(e){}
   }
 
+  function pathOnly(){
+    try{ return location.pathname || '/'; }catch(e){ return '/'; }
+  }
+
   function labelOf(el){
     var lbl='';
-    try{ lbl=el.getAttribute('data-lead-label')||el.getAttribute('aria-label')||''; }catch(e){}
-    var href=(el&&el.getAttribute)?(el.getAttribute('href')||''):'';
-    var svc='';
-    var m=href.match(/[?&]text=([^&]+)/);
-    if(m){
-      try{
-        var msg=decodeURIComponent(m[1].replace(/\+/g,' '));
-        svc=msg.split(',').slice(1).join(',').replace(/\s*Please tell me the next step\.?$/i,'').replace(/\s*how may I assist you\?$/i,'').replace(/\s+/g,' ').trim();
-      }catch(e){}
-    }
-    if(!lbl){ try{ lbl=(el.textContent||'').replace(/\s+/g,' ').trim().slice(0,40); }catch(e){} }
-    if(svc){ lbl=(lbl?lbl+' | ':'')+svc; }
-    return lbl.slice(0,100);
+    try{
+      lbl=el.getAttribute('data-lead-label')||el.getAttribute('aria-label')||'';
+    }catch(e){}
+    if(!lbl){ try{ lbl=(el.textContent||'').replace(/\s+/g,' ').trim(); }catch(e){} }
+    return lbl.slice(0,40);
   }
 
   function track(kind, el){
     var name = kind==='wa' ? 'whatsapp_click' : (kind==='tel' ? 'call_click' : 'enquiry_click');
     send(name, {
-      page_path: location.pathname,
-      page_location: location.href,
-      page_title: document.title,
-      link_url: (el && el.getAttribute) ? (el.getAttribute('href')||'') : '',
-      button_label: labelOf(el||document.body),
-      lead_type: kind
+      page_path: pathOnly(),
+      lead_type: kind,
+      button_label: labelOf(el||document.body)
     });
   }
   window.__leadTrack = track;
