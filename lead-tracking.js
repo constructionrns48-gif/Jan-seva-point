@@ -10,20 +10,20 @@
   }
 
   function labelOf(el){
-    var label='';
-    try{
-      label=(el.getAttribute('aria-label')||el.textContent||'').replace(/\s+/g,' ').trim();
-    }catch(e){}
+    var lbl='';
+    try{ lbl=el.getAttribute('data-lead-label')||el.getAttribute('aria-label')||''; }catch(e){}
     var href=(el&&el.getAttribute)?(el.getAttribute('href')||''):'';
+    var svc='';
     var m=href.match(/[?&]text=([^&]+)/);
     if(m){
       try{
-        var msg=decodeURIComponent(m[1]).replace(/\+/g,' ');
-        var svc=msg.replace(/^Hello[^,]*,\s*/i,'').replace(/\s*Please tell me the next step\.?$/i,'').replace(/\s*how may I assist you\?$/i,'').trim();
-        if(svc){ label=(label?label+' | ':'')+svc; }
+        var msg=decodeURIComponent(m[1].replace(/\+/g,' '));
+        svc=msg.split(',').slice(1).join(',').replace(/\s*Please tell me the next step\.?$/i,'').replace(/\s*how may I assist you\?$/i,'').replace(/\s+/g,' ').trim();
       }catch(e){}
     }
-    return label.slice(0,100);
+    if(!lbl){ try{ lbl=(el.textContent||'').replace(/\s+/g,' ').trim().slice(0,40); }catch(e){} }
+    if(svc){ lbl=(lbl?lbl+' | ':'')+svc; }
+    return lbl.slice(0,100);
   }
 
   function track(kind, el){
