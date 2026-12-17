@@ -101,3 +101,9 @@
 .products .product{display:flex;flex-direction:column}
 .products .product>.product-info{display:flex;flex-direction:column;flex:1}
 .products .product .order{margin-top:auto}
+
+/* photo frame follows each photo's own aspect: no cream bands, nothing cropped */
+.jc-card .jc-fig{aspect-ratio:auto!important;max-height:none!important;height:auto!important;display:block;padding:0!important}
+.jc-card .jc-fig:before{display:none!important}
+.jc-card .jc-fig img{position:static!important;inset:auto!important;width:100%!important;height:auto!important;
+  max-height:none!important;object-fit:contain!important;display:block}
