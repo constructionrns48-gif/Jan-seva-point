@@ -18,15 +18,15 @@
   }
 
   function place(a) {
-    var dock = document.querySelector('.action-dock');
-    if (dock) {
-      var r = dock.getBoundingClientRect();
-      if (r.height > 0 && r.top > 40 && r.top < window.innerHeight) {
-        a.style.bottom = Math.max(12, window.innerHeight - r.top + 8) + 'px';
-        return;
+    var bars = document.querySelectorAll('.action-dock, .float, .bottom-bar, .wa-bar');
+    var highest = null;
+    for (var i = 0; i < bars.length; i++) {
+      var r = bars[i].getBoundingClientRect();
+      if (r.height > 0 && r.width > 0 && r.bottom > window.innerHeight - 160 && r.top > 60) {
+        if (highest === null || r.top < highest) highest = r.top;
       }
     }
-    a.style.bottom = '14px';
+    a.style.bottom = (highest !== null ? Math.max(12, window.innerHeight - highest + 8) : 14) + 'px';
   }
 
   function apply() {
