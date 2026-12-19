@@ -31,3 +31,5 @@ html[lang="hi"] header .nav-drop-adm>a::after{content:"\0928\092F\093E";letter-s
 header .nav-drop-adm>a::after{animation:jspNewBlink 1.3s ease-in-out infinite !important}
 @keyframes jspNewBlink{0%,100%{opacity:1}50%{opacity:.2}}
 @media (prefers-reduced-motion:reduce){header .nav-drop-adm>a::after{animation:none !important}}
+
+@media(max-width:900px){body:has(.action-dock) main p,body:has(.action-dock) main li,body:has(.action-dock) main td{padding-right:48px}}
