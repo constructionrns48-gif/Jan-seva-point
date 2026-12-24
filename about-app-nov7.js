@@ -819,7 +819,7 @@ const onLangLink=e=>{const a=e.target.closest('a[href]');if(!a||e.ctrlKey||e.met
     r: ".8",
     fill: "currentColor"
   })), "Instagram"), /*#__PURE__*/React.createElement("a", {
-    href: "https://www.google.com/maps/dir/?api=1&destination=CSC+LOK+MITRA+KENDAR+AMB&destination_place_id=ChIJq4u5T9YjGzkRj682LBpUqFY&travelmode=driving&dir_action=navigate",
+    href: "https://www.google.com/maps/dir/?api=1&destination=CSC+LOK+MITRA+KENDRA+AMB&destination_place_id=ChIJq4u5T9YjGzkRj682LBpUqFY&travelmode=driving&dir_action=navigate",
     target: "_blank",
     rel: "noopener",
     "aria-label": "Google Maps directions"
@@ -1481,7 +1481,7 @@ function ActionDock({
     d: "M8 7c0 5 4 9 9 9l1-3-3-1-1 2c-2-1-3-2-4-4l2-1-1-3z"
   })), "WhatsApp"), /*#__PURE__*/React.createElement("a", {
     className: "dock-map",
-    href: "https://www.google.com/maps/dir/?api=1&destination=CSC+LOK+MITRA+KENDAR+AMB&destination_place_id=ChIJq4u5T9YjGzkRj682LBpUqFY&travelmode=driving&dir_action=navigate",
+    href: "https://www.google.com/maps/dir/?api=1&destination=CSC+LOK+MITRA+KENDRA+AMB&destination_place_id=ChIJq4u5T9YjGzkRj682LBpUqFY&travelmode=driving&dir_action=navigate",
     target: "_blank",
     rel: "noopener"
   }, /*#__PURE__*/React.createElement("svg", {
