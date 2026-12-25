@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 400" width="1600" height="400" role="img" aria-labelledby="t">
+<title id="t">Sample Himcare card illustration for Himachal Pradesh, Jan Seva Point Amb Una</title>
+<defs>
+<linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#eef6fc"/><stop offset="1" stop-color="#dfeefc"/>
+</linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#0b1f4d"/><stop offset="0.55" stop-color="#153a8a"/><stop offset="1" stop-color="#3b9ef0"/>
+</linearGradient>
+<linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffffff" stop-opacity="0.18"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<rect width="1600" height="400" fill="url(#panel)"/>
+<g transform="translate(90,60) scale(0.62)">
+<rect x="0" y="0" width="960" height="380" rx="34" fill="url(#card)"/>
+<rect x="0" y="0" width="960" height="380" rx="34" fill="url(#sheen)"/>
+<rect x="44" y="44" width="74" height="56" rx="12" fill="#f6d97a" opacity="0.92"/>
+<rect x="58" y="60" width="46" height="6" rx="3" fill="#b98f16" opacity="0.55"/>
+<rect x="58" y="74" width="46" height="6" rx="3" fill="#b98f16" opacity="0.55"/>
+<text x="140" y="86" font-family="Space Grotesk, Segoe UI, Arial, sans-serif" font-size="46" font-weight="700" fill="#ffffff" letter-spacing="1">HIMCARE</text>
+<text x="44" y="170" font-family="Noto Sans, Segoe UI, Arial, sans-serif" font-size="30" fill="#dbe9ff">Mukhya Mantri Himachal Health Care Scheme</text>
+<text x="44" y="214" font-family="Noto Sans, Segoe UI, Arial, sans-serif" font-size="24" fill="#9fc4f5">Family health cover · Himachal Pradesh</text>
+<text x="44" y="300" font-family="Noto Sans, Segoe UI, Arial, sans-serif" font-size="22" fill="#9fc4f5">Up to Rs 5 lakh a year per family</text>
+<text x="44" y="336" font-family="Noto Sans, Segoe UI, Arial, sans-serif" font-size="20" fill="#7fb0ee">Sample card · Jan Seva Point, Amb, Una</text>
+<g opacity="0.16" transform="rotate(-16 640 300)">
+<text x="470" y="330" font-family="Space Grotesk, Arial, sans-serif" font-size="110" font-weight="700" fill="#ffffff" letter-spacing="6">SAMPLE</text>
+</g>
+</g>
+<g transform="translate(760,120)">
+<text x="0" y="40" font-family="Space Grotesk, Segoe UI, Arial, sans-serif" font-size="40" font-weight="700" fill="#0b1f4d">Himcare card, Himachal Pradesh</text>
+<text x="0" y="90" font-family="Noto Sans, Segoe UI, Arial, sans-serif" font-size="26" fill="#24406e">Cashless treatment up to Rs 5 lakh a year per family</text>
+<text x="0" y="132" font-family="Noto Sans, Segoe UI, Arial, sans-serif" font-size="24" fill="#4a5568">Check eligibility, documents and card status with us</text>
+<rect x="0" y="170" width="330" height="56" rx="28" fill="#0b1f4d"/>
+<text x="30" y="206" font-family="Noto Sans, Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#ffffff">Jan Seva Point, Amb, Una</text>
+<text x="0" y="262" font-family="Noto Sans, Segoe UI, Arial, sans-serif" font-size="20" fill="#7a8699">Illustration only, not an official card.</text>
+</g>
+</svg>
