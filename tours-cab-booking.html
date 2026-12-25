@@ -272,5 +272,50 @@ nav a{background:transparent;border:none;color:rgba(255,255,255,.88);font-size:.
 <script src="legacy-cleanup.js?speed=20261113-1"></script><script src="/ask-fab.js?speed=20261218-2" defer></script>
 <script src="/jewellery-links.js?v=20261214-2" defer></script>
 <script id="inline-related">window.JSP_APPROVED["tours-cab-booking.html"]+="<section class=\"panel jsp-related-pages\"><h2>Related pages</h2><ul><li><a href=\"/tours-flight-booking.html\">Flight Booking</a></li><li><a href=\"/tours-kainchi-dham-neem-karoli-baba.html\">Kainchi Dham Neem Karoli Baba</a></li><li><a href=\"/tours-shakti-peeth-yatra.html\">Shakti Peeth Yatra</a></li></ul></section>";</script><script src="/lead-tracking.js?speed=20261217-2" defer></script>
+<script>
+/* Travel enquiry (this page): the form button and the plain WhatsApp link above it build the
+   same draft from whatever is typed. Client number and opening line unchanged. An untouched
+   form keeps the link's existing fixed message. Empty fields add nothing. */
+(function () {
+  var WA = '918219037234';
+  var NAMES = { cab: 'cab booking', train: 'train ticket booking', bus: 'bus ticket booking', flight: 'flight booking' };
+  function val(form, name) {
+    var el = form.querySelector('[name="' + name + '"]');
+    return el ? el.value.replace(/\s+/g, ' ').trim() : '';
+  }
+  function build(form) {
+    var kind = form.getAttribute('data-enquiry') || 'travel';
+    var lines = [];
+    var from = val(form, 'from'), to = val(form, 'to'), remarks = val(form, 'remarks');
+    if (from) lines.push('From: ' + from);
+    if (to) lines.push('To: ' + to);
+    if (remarks) lines.push('Remarks: ' + remarks);
+    var head = 'Hello Jan Seva Point, I need help with ' + (NAMES[kind] || 'travel') + '.';
+    return lines.length ? head + '\n' + lines.join('\n') : head;
+  }
+  function openText(text) {
+    window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  }
+  function travelForm() {
+    return document.querySelector('form.travel-enquiry-form');
+  }
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form || !form.classList || !form.classList.contains('travel-enquiry-form')) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    openText(build(form));
+  }, true);
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-approved-whatsapp]') : null;
+    if (!a) return;
+    var form = travelForm();
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (form && (val(form, 'from') || val(form, 'to') || val(form, 'remarks'))) { openText(build(form)); return; }
+    window.open(a.getAttribute('href'), '_blank', 'noopener');
+  }, true);
+})();
+</script>
 </body>
 </html>
