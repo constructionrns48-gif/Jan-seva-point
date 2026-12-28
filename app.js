@@ -1819,6 +1819,11 @@ document.addEventListener('submit', function (e) {
       + '<label style="display:block;font-weight:600;margin-top:10px">'+L.rem+'<textarea name="remarks" placeholder="'+L.pr+'" rows="3" style="display:block;width:100%;padding:10px;margin:6px 0 4px;border:1px solid #cbd5e1;border-radius:8px;font:inherit"></textarea></label>'
       + '<button class="button" style="margin-top:12px;border:none;cursor:pointer;font:inherit" type="submit">'+L.btn+'</button></form>';
     main.appendChild(sec);
+    if (!document.getElementById('travel-enquiry-css')) {
+      var st = document.createElement('style'); st.id = 'travel-enquiry-css';
+      st.textContent = '@media(max-width:600px){#travel-enquiry .button{max-width:calc(100% - 62px)}}';
+      document.head.appendChild(st);
+    }
   }
   function schedule(){ setTimeout(jspTravelForm, 300); setTimeout(jspTravelForm, 1500); }
   if (document.readyState === 'complete') schedule();
