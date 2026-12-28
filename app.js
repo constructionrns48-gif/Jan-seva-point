@@ -1770,7 +1770,7 @@ document.addEventListener('submit', function (e) {
   if (!f || !f.classList || !f.classList.contains('travel-enquiry-form')) return;
   e.preventDefault();
   var kind = f.getAttribute('data-enquiry') || 'travel';
-  var names = {flight: 'flight booking', cab: 'cab booking', train: 'train ticket booking', bus: 'bus ticket booking'};
+  var names = {flight: 'flight booking', cab: 'cab booking', train: 'train ticket booking', bus: 'bus ticket booking', visa: 'tourist visa assistance', package: 'tour booking'};
   var service = names[kind] || 'travel';
   var from = (f.elements['from'] && f.elements['from'].value || '').trim();
   var to = (f.elements['to'] && f.elements['to'].value || '').trim();
