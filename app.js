@@ -1798,3 +1798,28 @@ document.addEventListener('submit', function (e) {
 })();
 
 (function(){var s=document.createElement("style");s.textContent=".svc-track a.svc-item{color:inherit;text-decoration:none}.svc-track a.svc-item:focus-visible{outline:3px solid #e6b84e;outline-offset:3px}";document.head.appendChild(s)})();
+// Tours and visa enquiry form (From / To / Remarks) injected after the page content renders
+(function(){
+  function jspTravelForm(){
+    var p = location.pathname.replace(/^\//,'') || 'index.html';
+    if (!/(visa|travel-for-indians)/.test(p) && !/^tours-/.test(p)) return;
+    if (/^tours-(bus|cab|flight|train)-booking\.html$/.test(p)) return;
+    if (document.querySelector('form.travel-enquiry-form')) return;
+    var main = document.querySelector('main'); if (!main) return;
+    var hi = p.indexOf('-hi.html') > -1;
+    var kind = /(visa|travel-for-indians)/.test(p) ? 'visa' : 'package';
+    var L = hi
+      ? {h:'अपने वीज़ा या टूर के बारे में पूछें', p:'तीन जानकारी भरें, WhatsApp पर संदेश तैयार हो जाएगा।', from:'कहाँ से', pf:'जैसे अंब / ऊना', to:'कहाँ तक / किस देश', pt:'जैसे दिल्ली / थाईलैंड', rem:'अन्य जानकारी', pr:'यात्रा की तारीख, कितने लोग, पासपोर्ट की स्थिति', btn:'WhatsApp पर पूछें'}
+      : {h:'Ask about this trip', p:'Fill these three fields and a WhatsApp message is ready for you to send.', from:'From', pf:'e.g. Amb / Una', to:'To / destination country', pt:'e.g. Delhi / Thailand', rem:'Remarks', pr:'Travel dates, number of travellers, passport status', btn:'Send enquiry on WhatsApp'};
+    var sec = document.createElement('section');
+    sec.className = 'panel'; sec.id = 'travel-enquiry';
+    sec.innerHTML = '<h2>'+L.h+'</h2><p>'+L.p+'</p><form class="travel-enquiry-form" data-enquiry="'+kind+'">'
+      + '<label style="display:block;font-weight:600;margin-top:10px">'+L.from+'<input name="from" placeholder="'+L.pf+'" required style="display:block;width:100%;padding:10px;margin:6px 0 4px;border:1px solid #cbd5e1;border-radius:8px;font:inherit" type="text"></label>'
+      + '<label style="display:block;font-weight:600;margin-top:10px">'+L.to+'<input name="to" placeholder="'+L.pt+'" required style="display:block;width:100%;padding:10px;margin:6px 0 4px;border:1px solid #cbd5e1;border-radius:8px;font:inherit" type="text"></label>'
+      + '<label style="display:block;font-weight:600;margin-top:10px">'+L.rem+'<textarea name="remarks" placeholder="'+L.pr+'" rows="3" style="display:block;width:100%;padding:10px;margin:6px 0 4px;border:1px solid #cbd5e1;border-radius:8px;font:inherit"></textarea></label>'
+      + '<button class="button" style="margin-top:12px;border:none;cursor:pointer;font:inherit" type="submit">'+L.btn+'</button></form>';
+    main.appendChild(sec);
+  }
+  if (document.readyState === 'complete') setTimeout(jspTravelForm, 300);
+  else window.addEventListener('load', function(){ setTimeout(jspTravelForm, 300); });
+})();
