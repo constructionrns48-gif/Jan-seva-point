@@ -1820,6 +1820,12 @@ document.addEventListener('submit', function (e) {
       + '<button class="button" style="margin-top:12px;border:none;cursor:pointer;font:inherit" type="submit">'+L.btn+'</button></form>';
     main.appendChild(sec);
   }
-  if (document.readyState === 'complete') setTimeout(jspTravelForm, 300);
-  else window.addEventListener('load', function(){ setTimeout(jspTravelForm, 300); });
+  function schedule(){ setTimeout(jspTravelForm, 300); setTimeout(jspTravelForm, 1500); }
+  if (document.readyState === 'complete') schedule();
+  else window.addEventListener('load', schedule);
+  try {
+    var mo = new MutationObserver(function(){ if (jspTravelForm._t) clearTimeout(jspTravelForm._t); jspTravelForm._t = setTimeout(jspTravelForm, 400); });
+    mo.observe(document.body, {childList:true, subtree:true});
+    setTimeout(function(){ try{ mo.disconnect(); }catch(e){} }, 12000);
+  } catch(e) {}
 })();
