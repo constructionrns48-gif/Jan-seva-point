@@ -19,7 +19,7 @@
   if (!window.__NY_FORCE && !(now >= START && now < END)) return;
 
   if (!/jansevapoint/.test(location.hostname)) return;
-  if (!/^\/(index\.html)?$/.test(location.pathname)) return;
+  if (!window.__NY_FORCE && !/^\/(index\.html)?$/.test(location.pathname)) return;
   if (window.__ny2027) return;
 
   var reduce = false;
