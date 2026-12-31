@@ -1,9 +1,8 @@
 /* New Year 2027 - slim seasonal strip on the Jan Seva Point homepage.
 
-   Same treatment as christmas-2026.js: one fixed navy band at the top, gold
-   uppercase lettering, the page pushed down by the band height, a faint centre
-   watermark inside the hero, homepage only, and it removes itself after the
-   window closes.
+   Same treatment as the JSP Christmas strip: one fixed cream band at the top with
+   dark red uppercase lettering, the page pushed down by the band height, homepage
+   only, and it removes itself after the window closes. No watermark, no snow.
 
    - Adds one strip and pushes the page down; no existing text, link, form, price,
      keyword, schema or script is touched.
@@ -23,28 +22,17 @@
   if (!FORCE && !/^\/(index\.html)?$/.test(location.pathname)) return;
   if (window.__ny2027) return;
 
-  var reduce = false;
-  try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
-
   var COPY = 'Happy New Year from Jan Seva Point';
 
   var CSS = [
     '#ny27-bar{position:fixed;top:0;left:0;right:0;height:28px;z-index:9999;display:flex;align-items:center;justify-content:center;',
     'gap:9px;font:600 11px/1 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.16em;text-transform:uppercase;',
     'white-space:nowrap;overflow:hidden;pointer-events:none;text-decoration:none}',
-    '#ny27-bar .ny27-star{font-size:9px;line-height:1;opacity:.85;color:#E8BC63}',
-    '#ny27-bar.ny27-jsp{background:#0B1F33;color:#E8BC63;border-bottom:1px solid rgba(217,164,65,.45)}',
+    '#ny27-bar .ny27-star{font-size:9px;line-height:1;opacity:.85;color:#C8902C}',
+    '#ny27-bar.ny27-jsp{background:#FFFDF7;color:#9E2B24;border-bottom:1px solid rgba(200,144,44,.55)}',
     '@media (max-width:700px){#ny27-bar{font-size:10px;letter-spacing:.12em;gap:7px}}',
     /* the site sets header top with !important, so a class rule with !important wins */
-    'header.ny27-top{top:var(--ny27-h)!important}',
-    /* greeting watermark inside the hero: translucent, behind the copy, slides in once */
-    '#ny27-mark{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}',
-    '#ny27-mark span{position:absolute;left:0;right:0;top:50%;transform:translate(-105%,-50%);white-space:nowrap;text-align:center;',
-    'font:400 clamp(46px,9vw,132px)/1 Georgia,"Times New Roman",serif;letter-spacing:.01em;color:rgba(255,255,255,.14);',
-    'animation:ny27-mark 9s cubic-bezier(.22,.3,.2,1) .4s forwards}',
-    '@keyframes ny27-mark{from{transform:translate(-105%,-50%)}to{transform:translate(0,-50%)}}',
-    '@media (max-width:700px){#ny27-mark span{font-size:min(8.5vw,32px);color:rgba(255,255,255,.17);top:4.5%}}',
-    '@media (prefers-reduced-motion:reduce){#ny27-mark{display:none!important}}'
+    'header.ny27-top{top:var(--ny27-h)!important}'
   ].join('');
 
   /* a sticky header must sit below the strip instead of sliding under it.
@@ -94,33 +82,6 @@
     push(h);
   }
 
-  /* greeting as a watermark inside the hero: decorative, aria-hidden, behind the
-     copy, clipped by its own box so it cannot create overflow. JSP renders its
-     hero with React, so retry briefly. */
-  function mark() {
-    if (reduce) return;
-    var tries = 0;
-    function apply() {
-      var hero = document.querySelector('.hero');
-      if (!hero || !hero.getBoundingClientRect().height) return false;
-      if (hero.getAttribute('data-ny27-mark') === '1') return true;
-      hero.setAttribute('data-ny27-mark', '1');
-      var w = document.createElement('div');
-      w.id = 'ny27-mark';
-      w.setAttribute('aria-hidden', 'true');
-      var sp = document.createElement('span');
-      sp.textContent = 'Happy New Year';
-      w.appendChild(sp);
-      hero.appendChild(w);
-      return true;
-    }
-    if (!apply()) {
-      var iv = setInterval(function () {
-        if (apply() || ++tries > 25) clearInterval(iv);
-      }, 200);
-    }
-  }
-
   /* preview mode only: the Christmas strip is still running today, so hide it and
      its spacing while the New Year strip is being reviewed */
   function clearXmas() {
@@ -145,7 +106,6 @@
       (document.head || document.documentElement).appendChild(st);
       clearXmas();
       strip();
-      mark();
     } catch (e) {}
   }
 
