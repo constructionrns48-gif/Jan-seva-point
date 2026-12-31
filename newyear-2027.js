@@ -16,10 +16,11 @@
   var START = Date.parse('2027-01-01T00:00:00+05:30');
   var END = Date.parse('2027-01-04T00:00:00+05:30');
   var now = Date.now();
-  if (!window.__NY_FORCE && !(now >= START && now < END)) return;
+  var FORCE = window.__NY_FORCE || /[?&]ny=1\b/.test(location.search);
+  if (!FORCE && !(now >= START && now < END)) return;
 
   if (!/jansevapoint/.test(location.hostname)) return;
-  if (!window.__NY_FORCE && !/^\/(index\.html)?$/.test(location.pathname)) return;
+  if (!FORCE && !/^\/(index\.html)?$/.test(location.pathname)) return;
   if (window.__ny2027) return;
 
   var reduce = false;
