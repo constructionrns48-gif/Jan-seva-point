@@ -121,6 +121,20 @@
     }
   }
 
+  /* preview mode only: the Christmas strip is still running today, so hide it and
+     its spacing while the New Year strip is being reviewed */
+  function clearXmas() {
+    if (!FORCE) return;
+    var xb = document.getElementById('x26-bar');
+    if (xb && xb.parentNode) xb.parentNode.removeChild(xb);
+    var xs = document.getElementById('x26-style');
+    if (xs && xs.parentNode) xs.parentNode.removeChild(xs);
+    var tick = document.querySelector('.jsp-ticker');
+    if (tick) tick.style.marginTop = '';
+    var hd = document.querySelector('header');
+    if (hd) { hd.classList.remove('x26-top'); hd.removeAttribute('data-x26-top'); }
+  }
+
   function go() {
     if (window.__ny2027 || !document.body) return;
     window.__ny2027 = true;
@@ -129,6 +143,7 @@
       st.id = 'ny27-style';
       st.textContent = CSS;
       (document.head || document.documentElement).appendChild(st);
+      clearXmas();
       strip();
       mark();
     } catch (e) {}
